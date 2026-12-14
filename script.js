@@ -14,7 +14,7 @@
 //
 // See website/README.md for the 3-step Cloudflare R2 + Pages guide.
 // ============================================================
-const INSTALLER_URL = "https://pub-placeholder.r2.dev/MC-Supervisor-setup.exe";
+const INSTALLER_URL = "https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-setup.exe";
 
 // Placeholder installer checksum. Replace with the real SHA-256 of
 // MC-Supervisor-setup.exe (also update the visible text in index.html).
