@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — MC-Supervisor</title>
+  <meta name="description" content="MC-Supervisor privacy policy: a local-first Windows app with no telemetry, no accounts, and no personal data collection.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Fixed coordinate-grid background; drawn by script.js -->
+  <canvas id="bg-grid" aria-hidden="true"></canvas>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Top bar (3-zone) ============ -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.svg" alt="MC-Supervisor logo" width="26" height="26">
+        <span class="brand-name">MC-Supervisor</span>
+      </a>
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="workflow.html">Workflow</a>
+        <a href="features.html">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About & FAQ</a>
+        <a class="btn btn-primary nav-cta nav-cta-mobile" href="versions.html">Download</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary nav-cta" href="versions.html">Download</a>
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="container">
+        <h1>Privacy Policy</h1>
+        <p class="hero-sum">Last updated: December 2026</p>
+      </div>
+    </section>
+
+    <!-- ============ Core statement ============ -->
+    <section class="section" id="local-first">
+      <div class="container">
+        <h2>Local-first by design</h2>
+
+        <div class="prose">
+          <p><strong>MC-Supervisor (v1.0 Free Edition)</strong> runs entirely on your Windows PC.
+          It does not collect, store, transmit, or sell personal data, usage analytics, or
+          telemetry.</p>
+          <p>There are no user accounts and no login credentials. Your server files are never
+          uploaded anywhere — v1.0 has no MC-Supervisor servers to receive them, and nothing
+          leaves your machine unless you explicitly trigger an internet feature inside the app.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Local storage ============ -->
+    <section class="section" id="local-storage">
+      <div class="container">
+        <h2>What's stored on your machine</h2>
+
+        <div class="prose">
+          <p>All configuration stays local, in <span class="mono">%APPDATA%\MC-Supervisor</span>:
+          <span class="mono">workspaces.toml</span>, <span class="mono">supervisor.toml</span>,
+          and <span class="mono">app_settings.toml</span>. Your server worlds, backups, and
+          cached JARs remain strictly inside the workspace folder you chose during setup — by
+          default <span class="mono">%USERPROFILE%\MC-Supervisor</span>.</p>
+          <p>Nothing in these folders is sent off your PC. Deleting the app, the config folder,
+          or the workspace folder removes that data — the choice is entirely yours.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Third-party services ============ -->
+    <section class="section" id="third-party">
+      <div class="container">
+        <h2>Third-party services you initiate</h2>
+
+        <div class="prose">
+          <p>When you use a download or tunnel feature in the app, your machine connects
+          <strong>directly</strong> to the provider's API. Those connections are governed by each
+          provider's own privacy policy; MC-Supervisor does not proxy, log, or receive them.</p>
+        </div>
+
+        <div class="about-points">
+          <article class="about-point">
+            <h3>PaperMC Fill API</h3>
+            <p>Used to download Paper server JARs for the Minecraft version you pick.</p>
+          </article>
+          <article class="about-point">
+            <h3>Eclipse Adoptium / Temurin</h3>
+            <p>Used to download portable Java runtimes when a compatible JDK isn't already
+            installed.</p>
+          </article>
+          <article class="about-point">
+            <h3>Playit.gg</h3>
+            <p>An optional tunnel agent you link with your own Playit.gg account to let friends
+            join without port forwarding.</p>
+          </article>
+          <article class="about-point">
+            <h3>CurseForge</h3>
+            <p>Used when you browse or download mods and resource packs from inside the app.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Website ============ -->
+    <section class="section" id="website">
+      <div class="container">
+        <h2>This website</h2>
+
+        <div class="prose">
+          <p>The companion website you're reading is a set of static pages. It uses zero tracking
+          cookies, zero analytics, and no third-party ad scripts. Fonts, styles, and scripts are
+          served from the site itself — there is nothing following you around.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container footer-line">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="20" height="20">
+      <span class="brand-name">MC-Supervisor</span>
+      <a class="footer-link" href="index.html#download-meta">SHA-256</a>
+      <a class="footer-link" href="versions.html">Versions</a>
+      <a class="footer-link" href="privacy.html">Privacy</a>
+      <span class="footer-disclaimer">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
