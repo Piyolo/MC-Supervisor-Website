@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About & FAQ — MC-Supervisor</title>
+  <meta name="description" content="Why MC-Supervisor exists: native Rust/egui performance, local-first privacy, and a portable workspace. Plus answers to common questions.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="bg-grid" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Top bar (3-zone) ============ -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.svg" alt="MC-Supervisor logo" width="26" height="26">
+        <span class="brand-name">MC-Supervisor</span>
+      </a>
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="workflow.html">Workflow</a>
+        <a href="features.html">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a class="active" href="about.html" aria-current="page">About & FAQ</a>
+        <a class="btn btn-primary nav-cta nav-cta-mobile" href="versions.html">Download</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary nav-cta" href="versions.html">Download</a>
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="container">
+        <h1>About & FAQ</h1>
+        <p class="hero-sum">What MC-Supervisor is, why it exists, and answers to the questions
+        people ask first.</p>
+      </div>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2>About MC-Supervisor</h2>
+
+        <div class="prose">
+          <p>MC-Supervisor was built for people who want to run a Minecraft server on their own
+          machine without wrestling with batch files, Java installs, or a web host's queue. It's a
+          native Windows desktop app written in <strong>Rust</strong> with <strong>egui</strong>,
+          so it stays light on memory and instant to respond — no browser, no Electron.</p>
+          <p>Everything is <strong>local-first</strong>. There are no accounts, no telemetry, and no
+          cloud dependency. Your servers, worlds, and plugins live on your disk, and the app is
+          designed so the workspace is portable and the configuration is cleanly separated.</p>
+        </div>
+
+        <div class="about-points">
+          <article class="about-point">
+            <h3>Native performance</h3>
+            <p>Rust + egui means a small footprint and a snappy UI, even with a server running and
+            the console streaming.</p>
+          </article>
+          <article class="about-point">
+            <h3>Local-first privacy</h3>
+            <p>No accounts, no telemetry, no phone-home. The app works fully offline and only talks
+            to the internet when you download a Paper build or run a tunnel.</p>
+          </article>
+          <article class="about-point">
+            <h3>Portable workspace</h3>
+            <p>Servers and data live under one folder you control — by default
+            <span class="mono">%USERPROFILE%\MC-Supervisor</span>. Move it, back it up, done.</p>
+          </article>
+          <article class="about-point">
+            <h3>Clean config separation</h3>
+            <p>App settings are kept apart from your server data, in
+            <span class="mono">%APPDATA%\MC-Supervisor</span>, so servers stay self-contained and
+            easy to migrate.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <h2>FAQ</h2>
+
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Is MC-Supervisor actually free?</h3>
+            <p>v1.0 costs $0. No account, no payment details, no time limit. The planned v2.0
+            tiers are optional; v1.0 stays as it is.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does Playit.gg cost anything?</h3>
+            <p>No. You bring your own Playit.gg account; its free tier covers up to 4 ports and
+            2 agents, which is enough for one Minecraft server. Direct port forwarding and LAN
+            play work too.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How much RAM does my machine need?</h3>
+            <p>The slider allocates 1–4 GB to the server. Keep 2–4 GB for Windows itself;
+            8 GB total is a workable floor. Large worlds or many players need more.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I import an existing server folder?</h3>
+            <p>Yes. The migration assistant scans the folder — jar version,
+            <span class="mono">server.properties</span>, worlds, plugins,
+            <span class="mono">playit.exe</span> — then offers to import it into the workspace
+            or link it in place. The scan does not rewrite your files.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Why does Windows SmartScreen warn on the installer?</h3>
+            <p>The installer is new and unsigned, so SmartScreen has no reputation for it yet.
+            Click <strong>More info → Run anyway</strong>, or verify the SHA-256 hash on the
+            download page before running it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container footer-line">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="20" height="20">
+      <span class="brand-name">MC-Supervisor</span>
+      <a class="footer-link" href="index.html#download-meta">SHA-256</a>
+      <a class="footer-link" href="versions.html">Versions</a>
+      <span class="footer-disclaimer">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,549 @@
+/* ==========================================================================
+   MC-Supervisor — website script
+   Zero dependencies. All interactive behavior for the landing page.
+   ========================================================================== */
+
+// ============================================================
+// INSTALLER_URL — where the download button points.
+//
+// Default is a PLACEHOLDER. After uploading MC-Supervisor-setup.exe
+// to Cloudflare R2, paste the real public URL here, e.g.:
+//   https://pub-<hash>.r2.dev/MC-Supervisor-setup.exe
+// or a custom domain:
+//   https://downloads.yourdomain.com/MC-Supervisor-setup.exe
+//
+// See website/README.md for the 3-step Cloudflare R2 + Pages guide.
+// ============================================================
+const INSTALLER_URL = "https://pub-placeholder.r2.dev/MC-Supervisor-setup.exe";
+
+// Placeholder installer checksum. Replace with the real SHA-256 of
+// MC-Supervisor-setup.exe (also update the visible text in index.html).
+const INSTALLER_SHA256 = "06d0aafa2bac453df3b8bb56878b773354940b9deb6f63f931afd7521378a739";
+
+(function () {
+  "use strict";
+
+  /* ---------- Download buttons → INSTALLER_URL ---------- */
+  document.querySelectorAll("#download-btn, [data-download]").forEach(function (el) {
+    el.setAttribute("href", INSTALLER_URL);
+  });
+
+  /* ---------- Copy SHA-256 ---------- */
+  const copyShaBtn = document.getElementById("copy-sha");
+  const copyFeedback = document.getElementById("copy-feedback");
+
+  function showFeedback(message) {
+    if (!copyFeedback) return;
+    copyFeedback.textContent = message;
+    window.clearTimeout(showFeedback._t);
+    showFeedback._t = window.setTimeout(function () {
+      copyFeedback.textContent = "";
+    }, 2200);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    // Fallback for file:// or older browsers.
+    return new Promise(function (resolve, reject) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy") ? resolve() : reject(new Error("copy failed"));
+      } catch (err) {
+        reject(err);
+      } finally {
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  if (copyShaBtn) {
+    copyShaBtn.addEventListener("click", function () {
+      copyText(INSTALLER_SHA256)
+        .then(function () {
+          showFeedback("SHA-256 copied to clipboard.");
+        })
+        .catch(function () {
+          showFeedback("Could not copy — select the hash manually.");
+        });
+    });
+  }
+
+  /* ---------- Mobile nav toggle ---------- */
+  const navToggle = document.getElementById("nav-toggle");
+  const navMenu = document.getElementById("nav-menu");
+
+  if (navToggle && navMenu) {
+    navToggle.addEventListener("click", function () {
+      const open = navMenu.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    // Close the menu after tapping a link (mobile).
+    navMenu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) {
+        navMenu.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* ---------- Scrollspy: highlight active nav link ---------- */
+  /* (Removed — nav links now point to separate pages with per-page active state.) */
+
+})();
+
+/* ==========================================================================
+   Coordinate-grid background
+   Faint blueprint grid + cursor proximity illumination + slow ambient
+   intersection pulses, drawn on #bg-grid. Zero dependencies.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const canvas = document.getElementById("bg-grid");
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const CELL = 36;           // grid pitch, CSS px
+  const RADIUS = 220;        // cursor illumination radius, CSS px
+  const EDGE_FADE = 132;     // band over which the grid fades at viewport edges
+  const LINE_ALPHA = 0.025;  // base grid line opacity
+  const CURSOR_ALPHA = 0.22; // emerald peak opacity around the cursor
+  const PULSE_ALPHA = 0.08;  // ambient pulse peak opacity
+  const EMERALD = "16, 185, 129";
+  const PULSE_COUNT = 4;
+
+  const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const coarseMQ = window.matchMedia("(pointer: coarse)");
+
+  // Offscreen cache of the static grid (device pixels, rebuilt on resize).
+  const layer = document.createElement("canvas");
+  const lctx = layer.getContext("2d");
+
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0, alpha: 0, active: false, init: false };
+  const pulses = [];
+
+  let viewW = 0;
+  let viewH = 0;
+  let dpr = 1;
+  let rafId = 0;
+  let resizeRaf = 0;
+  let lastT = 0;
+  let elapsed = 0;
+  let prevRects = [];   // FX regions painted last frame (restored from the grid cache)
+  let needsFull = true; // force a full repaint after start / resize
+
+  function smoothstep(edge0, edge1, x) {
+    const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
+  }
+
+  // 0 at the viewport border, 1 once inside the fade band.
+  // The band shrinks on narrow viewports so the grid stays visible on mobile.
+  function fadeBand() {
+    return Math.max(24, Math.min(EDGE_FADE, Math.min(viewW, viewH) * 0.16));
+  }
+
+  function edgeFade(x, y) {
+    const band = fadeBand();
+    return Math.min(
+      smoothstep(0, band, x),
+      smoothstep(0, band, viewW - x),
+      smoothstep(0, band, y),
+      smoothstep(0, band, viewH - y)
+    );
+  }
+
+  // CSS-px offset of the first grid line, matching buildGrid()'s pixel snap.
+  function lineOffset() {
+    const weight = Math.max(1, Math.round(dpr));
+    return (weight % 2 === 1 ? 0.5 : 0) / dpr;
+  }
+
+  function buildGrid() {
+    const w = Math.max(1, Math.round(viewW * dpr));
+    const h = Math.max(1, Math.round(viewH * dpr));
+    layer.width = w;
+    layer.height = h;
+    lctx.setTransform(1, 0, 0, 1, 0, 0);
+    lctx.clearRect(0, 0, w, h);
+
+    // Draw in device pixels so hairlines land on whole pixels at any DPR.
+    const step = CELL * dpr;
+    const weight = Math.max(1, Math.round(dpr));
+    const offset = weight % 2 === 1 ? 0.5 : 0;
+    lctx.lineWidth = weight;
+    lctx.strokeStyle = "rgba(255, 255, 255, " + LINE_ALPHA + ")";
+
+    lctx.beginPath();
+    for (let x = offset; x <= w; x += step) {
+      lctx.moveTo(x, 0);
+      lctx.lineTo(x, h);
+    }
+    for (let y = offset; y <= h; y += step) {
+      lctx.moveTo(0, y);
+      lctx.lineTo(w, y);
+    }
+    lctx.stroke();
+
+    // Fade the grid gently toward every edge (two multiplied linear masks).
+    const stop = Math.min(0.45, (fadeBand() * dpr) / w);
+    lctx.globalCompositeOperation = "destination-in";
+    let mask = lctx.createLinearGradient(0, 0, w, 0);
+    mask.addColorStop(0, "rgba(0, 0, 0, 0)");
+    mask.addColorStop(stop, "rgba(0, 0, 0, 1)");
+    mask.addColorStop(1 - stop, "rgba(0, 0, 0, 1)");
+    mask.addColorStop(1, "rgba(0, 0, 0, 0)");
+    lctx.fillStyle = mask;
+    lctx.fillRect(0, 0, w, h);
+
+    const vStop = Math.min(0.45, (fadeBand() * dpr) / h);
+    mask = lctx.createLinearGradient(0, 0, 0, h);
+    mask.addColorStop(0, "rgba(0, 0, 0, 0)");
+    mask.addColorStop(vStop, "rgba(0, 0, 0, 1)");
+    mask.addColorStop(1 - vStop, "rgba(0, 0, 0, 1)");
+    mask.addColorStop(1, "rgba(0, 0, 0, 0)");
+    lctx.fillStyle = mask;
+    lctx.fillRect(0, 0, w, h);
+    lctx.globalCompositeOperation = "source-over";
+  }
+
+  function drawStaticFrame() {
+    if (!layer.width || !layer.height) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, viewW, viewH);
+    ctx.drawImage(layer, 0, 0, viewW, viewH);
+    prevRects = [];
+    needsFull = false;
+  }
+
+  function addRect(list, x, y, w, h) {
+    const x0 = Math.max(0, Math.floor(x - 2));
+    const y0 = Math.max(0, Math.floor(y - 2));
+    const x1 = Math.min(viewW, Math.ceil(x + w + 2));
+    const y1 = Math.min(viewH, Math.ceil(y + h + 2));
+    if (x1 > x0 && y1 > y0) list.push({ x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+  }
+
+  // Bounding boxes of everything the dynamic layer paints this frame.
+  function collectRects() {
+    const rects = [];
+    const off = lineOffset();
+    if (pointer.alpha * edgeFade(pointer.x, pointer.y) >= 0.01) {
+      addRect(rects, pointer.x - RADIUS, pointer.y - RADIUS, RADIUS * 2, RADIUS * 2);
+    }
+    for (let i = 0; i < pulses.length; i += 1) {
+      const px = off + Math.round(pulses[i].x) * CELL;
+      const py = off + Math.round(pulses[i].y) * CELL;
+      addRect(rects, px - 46, py - 46, 92, 92);
+    }
+    return rects;
+  }
+
+  // Erase a region and repaint the cached static grid underneath it.
+  function restoreRects(rects) {
+    for (let i = 0; i < rects.length; i += 1) {
+      const r = rects[i];
+      ctx.clearRect(r.x, r.y, r.w, r.h);
+      const sx = Math.floor(r.x * dpr);
+      const sy = Math.floor(r.y * dpr);
+      const sw = Math.min(layer.width - sx, Math.ceil(r.w * dpr) + 1);
+      const sh = Math.min(layer.height - sy, Math.ceil(r.h * dpr) + 1);
+      if (sw <= 0 || sh <= 0) continue;
+      ctx.drawImage(layer, sx, sy, sw, sh, sx / dpr, sy / dpr, sw / dpr, sh / dpr);
+    }
+  }
+
+  function createPulse() {
+    const cols = Math.max(2, Math.floor(viewW / CELL));
+    const rows = Math.max(2, Math.floor(viewH / CELL));
+    const dir = Math.random() * Math.PI * 2;
+    const speed = 0.25 + Math.random() * 0.35; // cells per second
+    return {
+      x: 1 + Math.random() * (cols - 2),
+      y: 1 + Math.random() * (rows - 2),
+      vx: Math.cos(dir) * speed,
+      vy: Math.sin(dir) * speed,
+      phase: Math.random() * Math.PI * 2,
+      rate: 0.35 + Math.random() * 0.35,
+    };
+  }
+
+  function clampPulses() {
+    const maxX = Math.max(1, Math.floor(viewW / CELL) - 1);
+    const maxY = Math.max(1, Math.floor(viewH / CELL) - 1);
+    for (let i = 0; i < pulses.length; i += 1) {
+      pulses[i].x = Math.min(maxX, Math.max(1, pulses[i].x));
+      pulses[i].y = Math.min(maxY, Math.max(1, pulses[i].y));
+    }
+  }
+
+  function updatePulses(dt) {
+    const maxX = Math.max(1, Math.floor(viewW / CELL) - 1);
+    const maxY = Math.max(1, Math.floor(viewH / CELL) - 1);
+    for (let i = 0; i < pulses.length; i += 1) {
+      const p = pulses[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.x < 1) { p.x = 1; p.vx = Math.abs(p.vx); }
+      else if (p.x > maxX) { p.x = maxX; p.vx = -Math.abs(p.vx); }
+      if (p.y < 1) { p.y = 1; p.vy = Math.abs(p.vy); }
+      else if (p.y > maxY) { p.y = maxY; p.vy = -Math.abs(p.vy); }
+    }
+  }
+
+  function drawPulses() {
+    const off = lineOffset();
+    for (let i = 0; i < pulses.length; i += 1) {
+      const p = pulses[i];
+      const px = off + Math.round(p.x) * CELL;
+      const py = off + Math.round(p.y) * CELL;
+      const fade = edgeFade(px, py);
+      if (fade < 0.01) continue;
+
+      const breath = 0.5 + 0.5 * Math.sin(elapsed * p.rate + p.phase);
+      const alpha = PULSE_ALPHA * (0.25 + 0.75 * breath) * fade;
+      if (alpha < 0.004) continue;
+
+      const glow = ctx.createRadialGradient(px, py, 0, px, py, 44);
+      glow.addColorStop(0, "rgba(" + EMERALD + ", " + alpha.toFixed(4) + ")");
+      glow.addColorStop(0.5, "rgba(" + EMERALD + ", " + (alpha * 0.35).toFixed(4) + ")");
+      glow.addColorStop(1, "rgba(" + EMERALD + ", 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(px - 44, py - 44, 88, 88);
+
+      const tick = 5;
+      ctx.strokeStyle = "rgba(" + EMERALD + ", " + (alpha * 0.9).toFixed(4) + ")";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(px - tick, py);
+      ctx.lineTo(px + tick, py);
+      ctx.moveTo(px, py - tick);
+      ctx.lineTo(px, py + tick);
+      ctx.stroke();
+    }
+  }
+
+  // Faint emerald fill + 1px border on the grid cell under the cursor.
+  function drawCellHighlight() {
+    const k = pointer.alpha * edgeFade(pointer.x, pointer.y);
+    if (k < 0.02) return;
+
+    const off = lineOffset();
+    const x = off + Math.floor((pointer.x - off) / CELL) * CELL;
+    const y = off + Math.floor((pointer.y - off) / CELL) * CELL;
+
+    ctx.fillStyle = "rgba(" + EMERALD + ", " + (0.04 * k).toFixed(4) + ")";
+    ctx.fillRect(x, y, CELL, CELL);
+
+    ctx.strokeStyle = "rgba(" + EMERALD + ", " + (0.28 * k).toFixed(4) + ")";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x, y, CELL, CELL);
+  }
+
+  // Emerald grid lines and intersection crosses near the cursor.
+  function drawCursorInfluence() {
+    const k = pointer.alpha * edgeFade(pointer.x, pointer.y);
+    if (k < 0.01) return;
+
+    const px = pointer.x;
+    const py = pointer.y;
+    const off = lineOffset();
+    const startX = off + Math.floor((px - RADIUS - off) / CELL) * CELL;
+    const endX = off + Math.ceil((px + RADIUS - off) / CELL) * CELL;
+    const startY = off + Math.floor((py - RADIUS - off) / CELL) * CELL;
+    const endY = off + Math.ceil((py + RADIUS - off) / CELL) * CELL;
+
+    ctx.lineWidth = 1;
+
+    // Vertical lines, brightest closest to the cursor column.
+    for (let lx = startX; lx <= endX; lx += CELL) {
+      const dist = Math.abs(lx - px);
+      if (dist > RADIUS) continue;
+      const fall = 1 - dist / RADIUS;
+      const alpha = CURSOR_ALPHA * fall * fall * k;
+      if (alpha < 0.003) continue;
+      const grad = ctx.createLinearGradient(0, py - RADIUS, 0, py + RADIUS);
+      grad.addColorStop(0, "rgba(" + EMERALD + ", 0)");
+      grad.addColorStop(0.5, "rgba(" + EMERALD + ", " + alpha.toFixed(4) + ")");
+      grad.addColorStop(1, "rgba(" + EMERALD + ", 0)");
+      ctx.strokeStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(lx, py - RADIUS);
+      ctx.lineTo(lx, py + RADIUS);
+      ctx.stroke();
+    }
+
+    // Horizontal lines.
+    for (let ly = startY; ly <= endY; ly += CELL) {
+      const dist = Math.abs(ly - py);
+      if (dist > RADIUS) continue;
+      const fall = 1 - dist / RADIUS;
+      const alpha = CURSOR_ALPHA * fall * fall * k;
+      if (alpha < 0.003) continue;
+      const grad = ctx.createLinearGradient(px - RADIUS, 0, px + RADIUS, 0);
+      grad.addColorStop(0, "rgba(" + EMERALD + ", 0)");
+      grad.addColorStop(0.5, "rgba(" + EMERALD + ", " + alpha.toFixed(4) + ")");
+      grad.addColorStop(1, "rgba(" + EMERALD + ", 0)");
+      ctx.strokeStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(px - RADIUS, ly);
+      ctx.lineTo(px + RADIUS, ly);
+      ctx.stroke();
+    }
+
+    // "+" ticks on every intersection inside the radius.
+    const tick = 4;
+    for (let ix = startX; ix <= endX; ix += CELL) {
+      const ndx = (ix - px) / RADIUS;
+      if (ndx <= -1 || ndx >= 1) continue;
+      for (let iy = startY; iy <= endY; iy += CELL) {
+        const ndy = (iy - py) / RADIUS;
+        const d2 = ndx * ndx + ndy * ndy;
+        if (d2 >= 1) continue;
+        const fall = 1 - Math.sqrt(d2);
+        const alpha = CURSOR_ALPHA * fall * fall * k;
+        if (alpha < 0.004) continue;
+        ctx.strokeStyle = "rgba(" + EMERALD + ", " + alpha.toFixed(4) + ")";
+        ctx.beginPath();
+        ctx.moveTo(ix - tick, iy);
+        ctx.lineTo(ix + tick, iy);
+        ctx.moveTo(ix, iy - tick);
+        ctx.lineTo(ix, iy + tick);
+        ctx.stroke();
+      }
+    }
+  }
+
+  function frame(now) {
+    rafId = 0;
+    if (!shouldAnimate()) {
+      drawStaticFrame();
+      return;
+    }
+
+    const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0.016;
+    lastT = now;
+    elapsed += dt;
+
+    // Frame-rate independent easing toward the real cursor position.
+    const posEase = 1 - Math.pow(0.00005, dt);
+    const alphaEase = 1 - Math.pow(0.0001, dt);
+    pointer.x += (pointer.tx - pointer.x) * posEase;
+    pointer.y += (pointer.ty - pointer.y) * posEase;
+    pointer.alpha += ((pointer.active ? 1 : 0) - pointer.alpha) * alphaEase;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    updatePulses(dt);
+
+    if (needsFull) {
+      ctx.clearRect(0, 0, viewW, viewH);
+      ctx.drawImage(layer, 0, 0, viewW, viewH);
+      needsFull = false;
+      prevRects = [];
+    }
+
+    // Repaint only the FX regions: last frame's and this frame's footprints.
+    const rects = collectRects();
+    restoreRects(prevRects.concat(rects));
+    prevRects = rects;
+
+    drawPulses();
+    drawCellHighlight();
+    drawCursorInfluence();
+
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function shouldAnimate() {
+    return !document.hidden && !reduceMQ.matches && !coarseMQ.matches;
+  }
+
+  function start() {
+    if (rafId) return;
+    if (!shouldAnimate()) {
+      drawStaticFrame();
+      return;
+    }
+    needsFull = true;
+    lastT = 0;
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function stop() {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    viewW = Math.max(1, window.innerWidth);
+    viewH = Math.max(1, window.innerHeight);
+    canvas.width = Math.round(viewW * dpr);
+    canvas.height = Math.round(viewH * dpr);
+    buildGrid();
+    clampPulses();
+    needsFull = true;
+    if (!rafId) drawStaticFrame();
+  }
+
+  function onPointerMove(e) {
+    if (!shouldAnimate()) return;
+    pointer.tx = e.clientX;
+    pointer.ty = e.clientY;
+    if (!pointer.init) {
+      pointer.x = pointer.tx;
+      pointer.y = pointer.ty;
+      pointer.init = true;
+    }
+    pointer.active = true;
+  }
+
+  function onPointerLeave() {
+    pointer.active = false;
+  }
+
+  function restart() {
+    stop();
+    resize();
+    start();
+  }
+
+  // Initial paint: static grid first, then ambient pulses if motion is allowed.
+  resize();
+  for (let i = 0; i < PULSE_COUNT; i += 1) pulses.push(createPulse());
+
+  window.addEventListener("resize", function () {
+    if (resizeRaf) return;
+    resizeRaf = requestAnimationFrame(function () {
+      resizeRaf = 0;
+      resize();
+    });
+  });
+  document.addEventListener("mousemove", onPointerMove);
+  document.addEventListener("mouseleave", onPointerLeave);
+  window.addEventListener("mouseout", function (e) {
+    if (!e.relatedTarget && !e.toElement) onPointerLeave();
+  });
+  window.addEventListener("blur", onPointerLeave);
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  if (reduceMQ.addEventListener) {
+    reduceMQ.addEventListener("change", restart);
+    coarseMQ.addEventListener("change", restart);
+  }
+
+  start();
+})();

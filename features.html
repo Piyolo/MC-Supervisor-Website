@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Features — MC-Supervisor</title>
+  <meta name="description" content="SHA-256 JAR cache, automatic JDK 8–25 runtimes, BYO Playit.gg tunnel, atomic world backups, and one portable workspace — plus why running locally beats free web hosts.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="bg-grid" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Top bar (3-zone) ============ -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.svg" alt="MC-Supervisor logo" width="26" height="26">
+        <span class="brand-name">MC-Supervisor</span>
+      </a>
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="workflow.html">Workflow</a>
+        <a class="active" href="features.html" aria-current="page">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About & FAQ</a>
+        <a class="btn btn-primary nav-cta nav-cta-mobile" href="versions.html">Download</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary nav-cta" href="versions.html">Download</a>
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="container">
+        <h1>Features</h1>
+        <p class="hero-sum">Everything MC-Supervisor does locally — and why that beats the typical
+        free web host.</p>
+      </div>
+    </section>
+
+    <!-- ============ Capabilities (asymmetric bento) ============ -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <h2>Capabilities</h2>
+
+        <div class="bento">
+          <div class="bento-row">
+            <article class="bento-panel">
+              <h3>SHA-256 JAR cache & instant version switching</h3>
+              <p>Paper builds are downloaded once, checksum-verified, and kept in a local cache.
+              Switching versions swaps the jar in milliseconds and takes a world snapshot first.</p>
+              <div class="cache-strip mono" aria-hidden="true">
+                <span class="cache-chip">1.21.11 #273</span>
+                <span class="cache-arrow">→</span>
+                <span class="cache-chip">1.20.4 #496</span>
+                <span class="cache-badge">pre-switch backup taken</span>
+              </div>
+            </article>
+
+            <article class="bento-panel">
+              <h3>Automatic JDK 8–25 runtimes</h3>
+              <p>Detects installed Java or downloads portable Temurin runtimes, matched to the
+              server's Minecraft version.</p>
+              <div class="jdk-strip mono" aria-hidden="true">
+                <div class="jdk-row"><span>Java 8</span><span class="mock-dim">MC 1.8 – 1.16</span></div>
+                <div class="jdk-row"><span>Java 17</span><span class="mock-dim">MC 1.17 – 1.20.4</span></div>
+                <div class="jdk-row"><span>Java 21</span><span class="mock-dim">MC 1.20.5+</span></div>
+                <div class="jdk-row"><span>Java 25</span><span class="mock-dim">newer versions</span></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="bento-row bento-row-3">
+            <article class="bento-panel">
+              <h3>BYO Playit.gg or direct port forward</h3>
+              <p>Friends connect through a Playit.gg tunnel on your own account — or use plain
+              port forwarding / LAN. No bundled account, no relay service.</p>
+            </article>
+
+            <article class="bento-panel">
+              <h3>Atomic world backups & <span class="mono">.zip</span> transfer</h3>
+              <p>Snapshots are taken before version switches and restores. Export or import
+              worlds as <span class="mono">.zip</span> archives.</p>
+            </article>
+
+            <article class="bento-panel">
+              <h3>One portable workspace</h3>
+              <p>Servers, JDKs, the jar cache, and backups live in one folder you choose.
+              Layout is recorded in <span class="mono">workspaces.toml</span> and
+              <span class="mono">workspace.json</span>.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Comparison ============ -->
+    <section class="section" id="compare">
+      <div class="container">
+        <h2>Why run locally?</h2>
+
+        <div class="table-wrap">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th scope="col"><span class="mono th-label"> </span></th>
+                <th scope="col">MC-Supervisor (Local)</th>
+                <th scope="col">Typical Free Web Hosts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Startup Queue</th>
+                <td>0s instant</td>
+                <td class="dim">Peak-hour wait queues</td>
+              </tr>
+              <tr>
+                <th scope="row">RAM Allocation</th>
+                <td>1 GB – 4 GB configurable</td>
+                <td class="dim">Fixed low memory cap</td>
+              </tr>
+              <tr>
+                <th scope="row">Custom Plugins & Files</th>
+                <td>Full local <span class="mono">plugins/</span> & YAML access</td>
+                <td class="dim">Restricted web file managers</td>
+              </tr>
+              <tr>
+                <th scope="row">Version Switching</th>
+                <td>Instant local JAR cache + auto world snapshot</td>
+                <td class="dim">Manual reinstalls</td>
+              </tr>
+              <tr>
+                <th scope="row">Offline / LAN Play</th>
+                <td>Works offline & on LAN anytime</td>
+                <td class="dim">Always-online required</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container footer-line">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="20" height="20">
+      <span class="brand-name">MC-Supervisor</span>
+      <a class="footer-link" href="index.html#download-meta">SHA-256</a>
+      <a class="footer-link" href="versions.html">Versions</a>
+      <span class="footer-disclaimer">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

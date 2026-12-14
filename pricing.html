@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing & Editions — MC-Supervisor</title>
+  <meta name="description" content="MC-Supervisor v1.0 Free Edition is $0 — one local server, full control. Plus and Pro tiers are planned for v2.0.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="bg-grid" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Top bar (3-zone) ============ -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.svg" alt="MC-Supervisor logo" width="26" height="26">
+        <span class="brand-name">MC-Supervisor</span>
+      </a>
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="workflow.html">Workflow</a>
+        <a href="features.html">Features</a>
+        <a class="active" href="pricing.html" aria-current="page">Pricing</a>
+        <a href="about.html">About & FAQ</a>
+        <a class="btn btn-primary nav-cta nav-cta-mobile" href="versions.html">Download</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary nav-cta" href="versions.html">Download</a>
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="container">
+        <h1>Pricing & Editions</h1>
+        <p class="hero-sum">v1.0 is free, forever. Optional Plus and Pro tiers are planned for a
+        future release.</p>
+      </div>
+    </section>
+
+    <!-- ============ Editions ============ -->
+    <section class="section" id="editions">
+      <div class="container">
+        <h2>Editions</h2>
+
+        <div class="editions">
+          <article class="ed-free">
+            <h3>v1.0 Free Edition <span class="mono ed-price">$0</span></h3>
+            <ul class="ed-list mono">
+              <li>1 active local server</li>
+              <li>1 GB – 4 GB RAM slider</li>
+              <li>up to 20 players</li>
+              <li>Console</li>
+              <li>Versions + JAR cache</li>
+              <li>Backups</li>
+              <li>Files</li>
+              <li>Manual Plugins</li>
+              <li>Playit.gg (BYO account)</li>
+            </ul>
+            <p class="ed-note">Windows 10/11 x64, local-only. No account, no telemetry.</p>
+            <a class="btn btn-primary" href="versions.html">Download for Windows</a>
+          </article>
+
+          <div class="ed-future">
+            <article class="ed-row">
+              <div class="ed-row-head">
+                <h3>Plus <span class="mono ed-price">$3/mo</span></h3>
+                <span class="mono mock-dim">or $5 3-month season pass · planned for v2.0</span>
+              </div>
+              <p>Unlimited local servers, simultaneous multi-server running, full system RAM
+              slider, one-click Modrinth/Hangar plugin browser, scheduled backups.</p>
+            </article>
+            <article class="ed-row">
+              <div class="ed-row-head">
+                <h3>Pro <span class="mono ed-price">$9/mo</span></h3>
+                <span class="mono mock-dim">or $29/yr · planned for v2.0</span>
+              </div>
+              <p>Remote server management over SSH/SFTP + RCON, Aikar/ZGC JVM tuning presets,
+              encrypted cloud backup sync.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container footer-line">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="20" height="20">
+      <span class="brand-name">MC-Supervisor</span>
+      <a class="footer-link" href="index.html#download-meta">SHA-256</a>
+      <a class="footer-link" href="versions.html">Versions</a>
+      <span class="footer-disclaimer">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

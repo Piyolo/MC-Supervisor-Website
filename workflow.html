@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workflow — MC-Supervisor</title>
+  <meta name="description" content="A visual preview of the MC-Supervisor desktop UI: the Projects Hub and the Server Dashboard with Overview, Console, and management tools.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="bg-grid" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Top bar (3-zone) ============ -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.svg" alt="MC-Supervisor logo" width="26" height="26">
+        <span class="brand-name">MC-Supervisor</span>
+      </a>
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a class="active" href="workflow.html" aria-current="page">Workflow</a>
+        <a href="features.html">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About & FAQ</a>
+        <a class="btn btn-primary nav-cta nav-cta-mobile" href="versions.html">Download</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary nav-cta" href="versions.html">Download</a>
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="container">
+        <h1>Workflow</h1>
+        <p class="hero-sum">Explore the app before you install it — the Projects Hub and the
+        Server Dashboard, straight from the desktop app.</p>
+      </div>
+    </section>
+
+    <!-- ============ App screenshots ============ -->
+    <section class="showcase" id="showcase">
+      <div class="container">
+        <figure class="app-shot">
+          <img src="assets/Projects_Hub.png" width="2304" height="1728"
+               alt="MC-Supervisor Projects Hub: workspace sidebar and a server project card with status, version, and Open Dashboard actions">
+          <figcaption class="app-shot-cap mono">Projects Hub — create servers and manage the workspace.</figcaption>
+        </figure>
+
+        <figure class="app-shot">
+          <img src="assets/Server_Dashboard.png" width="2304" height="1728" loading="lazy"
+               alt="MC-Supervisor Server Dashboard: overview with join address, telemetry chips, power controls, and software/runtime cards">
+          <figcaption class="app-shot-cap mono">Server Dashboard — live status, controls, and console.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container footer-line">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="20" height="20">
+      <span class="brand-name">MC-Supervisor</span>
+      <a class="footer-link" href="index.html#download-meta">SHA-256</a>
+      <a class="footer-link" href="versions.html">Versions</a>
+      <span class="footer-disclaimer">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

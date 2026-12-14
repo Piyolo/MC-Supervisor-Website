@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Versions & Downloads — MC-Supervisor</title>
+  <meta name="description" content="Every release of MC-Supervisor for Windows — version, release date, installer size, and architecture, with direct downloads.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Fixed coordinate-grid background; drawn by script.js -->
+  <canvas id="bg-grid" aria-hidden="true"></canvas>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Top bar (3-zone) ============ -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.svg" alt="MC-Supervisor logo" width="26" height="26">
+        <span class="brand-name">MC-Supervisor</span>
+      </a>
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="workflow.html">Workflow</a>
+        <a href="features.html">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About & FAQ</a>
+        <a class="btn btn-primary nav-cta nav-cta-mobile" href="versions.html" aria-current="page">Download</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary nav-cta" href="versions.html" aria-current="page">Download</a>
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ Header ============ -->
+    <section class="v-hero">
+      <div class="container">
+        <h1>Versions & Downloads</h1>
+        <p class="hero-sum">Every release of MC-Supervisor for Windows. Download the latest
+        build or pick an earlier version.</p>
+
+        <div class="dl-bar">
+          <!-- href is set from INSTALLER_URL in script.js; the value below is a fallback placeholder -->
+          <a class="btn btn-primary dl-btn" id="download-btn" data-download
+             href="https://pub-placeholder.r2.dev/MC-Supervisor-setup.exe">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download MC-Supervisor
+          </a>
+          <div class="dl-meta" id="download-meta">
+            <span class="mono">Windows 10/11 x64  •  8.86 MB  •  v1.0.0</span>
+            <span class="dl-hash mono">SHA-256: 06d0aafa2bac453df3b8bb56878b773354940b9deb6f63f931afd7521378a739</span>
+            <button class="btn-copy" id="copy-sha" type="button" aria-label="Copy SHA-256 hash">
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+        <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ============ Releases table ============ -->
+    <section class="v-section" id="releases">
+      <div class="container">
+        <h2>Releases</h2>
+
+        <div class="vtable-wrap">
+          <table class="vtable">
+            <thead>
+              <tr>
+                <th scope="col">Version</th>
+                <th scope="col">Released</th>
+                <th scope="col">Size</th>
+                <th scope="col">Architecture</th>
+                <th scope="col">Download</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="vtable-ver">v1.0.0 <span class="badge badge-latest">LATEST</span></span></td>
+                <td class="vtable-date">December 2026</td>
+                <td class="vtable-size">8.86 MB</td>
+                <td class="vtable-arch">x64</td>
+                <td class="vtable-dl">
+                  <a class="btn btn-primary dl-btn" data-download href="https://pub-placeholder.r2.dev/MC-Supervisor-setup.exe">
+                    <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Download
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="vtable-note mono">Windows 10/11 x64  •  SHA-256 checksums are published above and on the
+        <a href="index.html#download">home page</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============ Upcoming roadmap ============ -->
+    <section class="v-section" id="roadmap">
+      <div class="container">
+        <h2>Upcoming Roadmap</h2>
+        <div class="about-points">
+          <article class="about-point">
+            <h3>v1.1 — Free Quality-of-Life Update</h3>
+            <p>Operator & ban management (<span class="mono">ops.json</span>, banned IPs),
+            custom seeds and world generators, datapack support, and
+            <span class="mono">latest.log</span> export.</p>
+          </article>
+          <article class="about-point">
+            <h3>v2.0 — Plus & Pro Tiers</h3>
+            <p>Optional paid tiers: unlimited local servers, a one-click plugin browser,
+            scheduled backups (Plus), and remote SSH/RCON management with cloud backup
+            sync (Pro).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container footer-line">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="20" height="20">
+      <span class="brand-name">MC-Supervisor</span>
+      <a class="footer-link" href="index.html#download-meta">SHA-256</a>
+      <a class="footer-link" href="versions.html">Versions</a>
+      <span class="footer-disclaimer">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
