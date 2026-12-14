@@ -53,17 +53,17 @@
         world backups, and a Playit.gg tunnel in one window.</p>
 
         <div class="dl-bar">
-          <!-- href is set from INSTALLER_URL in script.js; the value below is a fallback placeholder -->
+          <!-- href is set from INSTALLER_URL in script.js; the value below is a no-JS fallback -->
           <a class="btn btn-primary dl-btn" id="download-btn"
-             href="https://pub-placeholder.r2.dev/MC-Supervisor-setup.exe">
+             href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.0-setup.exe">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Download MC-Supervisor
           </a>
           <a class="btn" href="versions.html">View all versions →</a>
-          <!-- Replace the placeholder hash with the real installer SHA-256 (also in script.js). -->
+          <!-- Keep this SHA-256 in sync with INSTALLER_SHA256 in script.js. -->
           <div class="dl-meta" id="download-meta">
-            <span class="mono">Windows 10/11 x64  •  8.86 MB  •  v1.0.0</span>
-            <span class="dl-hash mono">SHA-256: 06d0aafa2bac453df3b8bb56878b773354940b9deb6f63f931afd7521378a739</span>
+            <span class="mono">Windows 10/11 x64  •  8.89 MB  •  v1.0.0</span>
+            <span class="dl-hash mono">SHA-256: 1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dcbdb7249c18</span>
             <button class="btn-copy" id="copy-sha" type="button" aria-label="Copy SHA-256 hash">
               <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               <span>Copy</span>
@@ -73,8 +73,13 @@
         <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
 
         <details class="smartnote">
-          <summary>First-launch SmartScreen note</summary>
-          <p>If Windows SmartScreen shows “Windows protected your PC”, click <strong>More info → Run anyway</strong> — or verify the SHA-256 hash above first. New installers have no SmartScreen reputation yet.</p>
+          <summary>Browser &amp; SmartScreen download note</summary>
+          <p>New unsigned installers have no download reputation yet. Chrome or Edge may warn that
+          <strong>“MC-Supervisor-v1.0.0-setup.exe isn’t commonly downloaded”</strong> — choose
+          <strong>Keep</strong> (in Edge, open the Downloads menu and pick
+          <strong>Keep anyway</strong>). If Windows SmartScreen shows
+          “Windows protected your PC”, click <strong>More info → Run anyway</strong>.
+          You can also verify the SHA-256 hash above to confirm the file is intact.</p>
         </details>
       </div>
     </section>
