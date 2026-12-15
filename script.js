@@ -106,10 +106,10 @@ const INSTALLER_SHA256 = "1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dc
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  const CELL = 36;           // grid pitch, CSS px
+  const CELL = 32;           // block-unit grid pitch (one Minecraft block), CSS px
   const RADIUS = 220;        // cursor illumination radius, CSS px
   const EDGE_FADE = 132;     // band over which the grid fades at viewport edges
-  const LINE_ALPHA = 0.025;  // base grid line opacity
+  const LINE_ALPHA = 0.022;  // base grid line opacity (subtle, spec:0.022)
   const CURSOR_ALPHA = 0.22; // emerald peak opacity around the cursor
   const PULSE_ALPHA = 0.08;  // ambient pulse peak opacity
   const EMERALD = "16, 185, 129";
@@ -120,13 +120,14 @@ const INSTALLER_SHA256 = "1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dc
      drawn once into the static grid cache. Particles are tiny pixel-aligned
      squares that drift upward like XP orbs / enchantment particles. */
   const CHUNK_CELLS = 16;
-  const CHUNK_ALPHA_V = 0.11; // vertical chunk hairlines (emerald)
-  const CHUNK_ALPHA_H = 0.09; // horizontal chunk hairlines (cyan)
-  const PARTICLE_COUNT = 26;
+  const CHUNK_ALPHA_V = 0.08; // vertical chunk hairlines (emerald)
+  const CHUNK_ALPHA_H = 0.08; // horizontal chunk hairlines (cyan)
+  const PARTICLE_COUNT = 28;
   const PARTICLE_COLORS = [
-    "16, 185, 129",   // emerald
+    "16, 185, 129",   // XP-orb emerald
+    "132, 204, 22",   // XP-orb lime
     "56, 189, 248",   // diamond-cyan
-    "245, 158, 11",   // amber (XP orb)
+    "245, 158, 11",   // amber (redstone / torch)
   ];
 
   const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -343,13 +344,13 @@ const INSTALLER_SHA256 = "1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dc
       bx: bx,                                                  // base x (sway center)
       x: bx,
       y: atBottom ? viewH + 8 + Math.random() * 48 : Math.random() * viewH,
-      size: Math.random() < 0.62 ? 4 : 8,                     // crisp 4×4 / 8×8 px
+      size: Math.random() < 0.6 ? 4 : 6,                     // crisp 4×4 / 6×6 px
       color: PARTICLE_COLORS[(Math.random() * PARTICLE_COLORS.length) | 0],
       speed: 6 + Math.random() * 9,                           // px/s upward
       sway: 5 + Math.random() * 13,                           // horizontal drift amplitude
       swayRate: 0.18 + Math.random() * 0.34,                  // sway frequency
       phase: Math.random() * Math.PI * 2,
-      base: 0.08 + Math.random() * 0.1,                       // opacity 0.08–0.18
+      base: 0.1 + Math.random() * 0.16,                       // opacity 0.10–0.26
       twinkle: 0.35 + Math.random() * 0.55,
     };
   }
@@ -378,10 +379,15 @@ const INSTALLER_SHA256 = "1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dc
       const p = particles[i];
       const alpha = particleAlpha(p);
       if (alpha < 0.012 || p.y < -12) continue;
-      ctx.globalAlpha = Math.min(1, alpha);
+      const x = Math.round(p.x);
+      const y = Math.round(p.y);
       ctx.fillStyle = "rgb(" + p.color + ")";
-      // Round to whole CSS px so the squares stay pixel-aligned at any DPR.
-      ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+      // Soft square glow (cheap halo pass; fits the2px rect padding in collectRects).
+      ctx.globalAlpha = Math.min(1, alpha * 0.3);
+      ctx.fillRect(x - 2, y - 2, p.size + 4, p.size + 4);
+      // Crisp pixel-aligned core, rounded to whole CSS px at any DPR.
+      ctx.globalAlpha = Math.min(1, alpha);
+      ctx.fillRect(x, y, p.size, p.size);
     }
     ctx.globalAlpha = 1;
   }

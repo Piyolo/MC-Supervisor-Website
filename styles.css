@@ -1,21 +1,34 @@
 /* ==========================================================================
    MC-Supervisor — website styles
-   Flat engineering-tool aesthetic: hairline rules, no gradients, no shadows.
+   Flat engineering-tool layout with a Minecraft-inspired skin: deepslate
+   tones, pixel-stepped geometry, hairline rules, minimal shadows.
    Zero dependencies. Mobile-first.
    ========================================================================== */
 
 :root {
-  --canvas: #090C10;
-  --surface: #0E1319;
-  --panel: #111820;
-  --card: #0D1117;
-  --line: #1C232E;
-  --line-hover: #2D3748;
+  /* Minecraft-inspired palette */
+  --bg-void: #070A0E;         /* Bedrock / obsidian base */
+  --bg-surface: #0E141C;      /* Deepslate panel */
+  --bg-elevated: #141C26;     /* Polished blackstone card */
+  --border-subtle: #1F2A38;
+  --border-highlight: #2E3F54;
+  --accent-emerald: #10B981;  /* Emerald / XP primary */
+  --accent-diamond: #38BDF8;  /* Diamond secondary */
+  --accent-gold: #F59E0B;     /* Gold / blaze accent */
+  --vignette-core: #0A0E13;
+  --vignette-edge: #06090D;
 
-  --emerald: #10B981;
+  --canvas: var(--bg-void);
+  --surface: var(--bg-surface);
+  --panel: var(--bg-elevated);
+  --card: #0D1117;
+  --line: var(--border-subtle);
+  --line-hover: var(--border-highlight);
+
+  --emerald: var(--accent-emerald);
   --emerald-hover: #059669;
-  --cyan: #38BDF8;
-  --amber: #F59E0B;
+  --cyan: var(--accent-diamond);
+  --amber: var(--accent-gold);
 
   --text: #E6EDF6;
   --text-dim: #9AA7B8;
@@ -36,7 +49,9 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--canvas);
+  background-color: var(--bg-void);
+  background-image: radial-gradient(ellipse 130% 95% at 50% 38%, var(--vignette-core) 0%, var(--vignette-edge) 100%);
+  background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -120,8 +135,18 @@ a:hover { text-decoration: underline; }
 }
 .btn:hover { text-decoration: none; }
 
-.btn-primary { background: var(--emerald); color: #04120C; }
+.btn-primary {
+  background: var(--emerald);
+  color: #04120C;
+  border-radius: 6px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.24), inset 0 -3px 0 #065F46, 0 4px 14px rgba(16, 185, 129, 0.22);
+  transition: box-shadow 0.12s ease, transform 0.1s ease;
+}
 .btn-primary:hover { background: var(--emerald-hover); }
+.btn-primary:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 #065F46;
+}
 
 .icon { width: 18px; height: 18px; flex: none; }
 .icon-sm { width: 14px; height: 14px; flex: none; }
@@ -148,7 +173,7 @@ a:hover { text-decoration: underline; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(9, 12, 16, 0.92);
+  background: rgba(7, 10, 14, 0.92);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
@@ -254,28 +279,10 @@ body.home .hero {
   min-height: 0;
 }
 
-/* Hero grid — single column by default; 2-column split on desktop >960px
-   (left = headline + download CTA + SHA-256 bar, right = server live card). */
-.hero-grid {
-  display: grid;
-  gap: 36px;
-  align-items: center;
-}
-
-@media (min-width: 961px) {
+@media (min-width: 901px) {
   body.home {
     height: 100vh;
     overflow: hidden;
-  }
-  .hero-grid {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: 44px;
-  }
-  /* Headline must hold each sentence on one line inside the left column
-     (tuned for Segoe UI fallback metrics at ~15.8em per sentence). */
-  body.home .hero h1 {
-    font-size: clamp(1.75rem, 2.4vw, 2.15rem);
-    max-width: none;
   }
 }
 
@@ -853,7 +860,9 @@ body.home .hero {
   position: absolute;
   inset: 1px;
   z-index: -1;
-  background: var(--px-fill, var(--card));
+  background-color: var(--px-fill, var(--card));
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 4px),
+                    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 4px);
 }
 
 /* ---------- Inline pixel-art icons ---------- */
@@ -887,130 +896,31 @@ svg.px-ico-sm {
 }
 .px-slot svg { width: 18px; height: 18px; display: block; }
 
-/* ---------- Pixel-dot badges (PaperMC / Purpur / Java / Playit.gg) ---------- */
-.px-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--text-dim);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 4px 9px;
-  white-space: nowrap;
-}
-.px-badge::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  flex: none;
-  background: var(--dot, var(--emerald));
-}
-.px-badge:hover { color: var(--text); border-color: var(--line-hover); text-decoration: none; }
-.b-paper  { --dot: #10B981; }
-.b-purpur { --dot: #A855F7; }
-.b-java   { --dot: #F59E0B; }
-.b-playit { --dot: #38BDF8; }
-.b-port   { --dot: #38BDF8; }
-.b-latest { --dot: #10B981; }
 
-/* ---------- Server live card (index hero, workflow) ---------- */
-.server-card { --px-fill: var(--surface); }
+/* ---------- Minecraft GUI treatment: tiers, tooltip chips, block sheen ---------- */
 
-.sc-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 12px;
-  padding: 14px 16px;
-}
-.sc-icon {
-  display: block;
-  width: 36px;
-  height: 36px;
-  flex: none;
-  border: 1px solid var(--line);
-  background: #0A0E13;
-}
-.sc-icon svg { display: block; width: 100%; height: 100%; }
-.sc-id { display: flex; flex-direction: column; gap: 1px; min-width: 150px; flex: 1; }
-.sc-name {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: -0.01em;
-}
-.sc-motd {
-  font-family: var(--font-mono);
-  font-size: 0.73rem;
-  color: var(--text-dim);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.sc-ping {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex: none;
-  color: #34D399;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-.sc-ping svg { display: block; }
+/* Sharp card corners + tier accent strips (Free/Active = emerald, Plus = diamond, Pro = gold) */
+.dl-bar { border-radius: 6px; border-top: 2px solid var(--accent-emerald); }
+.ed-free { border-radius: 6px; border-top: 2px solid var(--accent-emerald); }
+.ed-future { border-radius: 6px; overflow: hidden; }
+.ed-future .ed-row:first-child { box-shadow: inset 0 2px 0 var(--accent-diamond); }
+.ed-future .ed-row:last-child { border-top: 2px solid var(--accent-gold); }
 
-.sc-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 14px;
-  align-items: center;
-  padding: 12px 16px;
-  border-top: 1px solid var(--line);
+/* Minecraft tooltip-style boxes for inline code and mono badges */
+code,
+.badge,
+.cache-chip,
+.dl-hash {
+  background: #090D12;
+  border: 1px solid #263445;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.12);
 }
-.sc-meta { display: grid; gap: 6px; margin: 0; min-width: 0; }
-.sc-row {
-  display: grid;
-  grid-template-columns: 62px minmax(0, 1fr);
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  line-height: 1.45;
-}
-.sc-row dt { color: var(--text-faint); }
-.sc-row dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
-.sc-row dd .ok { color: #34D399; }
+code, .dl-hash { padding: 2px 7px; }
+.badge-latest { border-color: rgba(16, 185, 129, 0.45); }
 
-.sc-stack {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 58px;
-  height: 58px;
-  flex: none;
-  border: 1px solid var(--line);
-  background: #0A0E13;
-}
-.sc-stack svg { display: block; width: 46px; height: 46px; }
-
-.sc-foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 12px 16px;
-  border-top: 1px solid var(--line);
-}
-
-/* ---------- Workflow: PvPTestServer demo card ---------- */
-.sc-demo .sc-row { grid-template-columns: 74px minmax(0, 1fr); }
-
-/* ---------- Small-screen adjustments for the new pieces ---------- */
-@media (max-width: 560px) {
-  .sc-body { grid-template-columns: minmax(0, 1fr); }
-  .sc-stack { display: none; }
-  .sc-motd { white-space: normal; }
+/* Deepslate micro-texture: faint pixel-grid sheen on crafted-block panels */
+.dl-bar {
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 4px),
+                    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 4px);
 }
