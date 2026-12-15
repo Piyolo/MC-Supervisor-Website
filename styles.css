@@ -335,6 +335,7 @@ body.home .hero {
   font-family: var(--font-mono);
   font-size: 0.76rem;
 }
+.rel-off { margin-left: auto; }
 
 .copy-feedback {
   min-height: 1.2em;
