@@ -323,6 +323,18 @@ body.home .hero {
   color: var(--text-dim);
   overflow-wrap: anywhere;
 }
+.dl-mirror {
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+.dl-mirror:hover { color: var(--emerald); text-decoration: none; }
+.vtable-dl .dl-mirror { display: block; margin-top: 4px; }
+.vtable-off {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
 
 .copy-feedback {
   min-height: 1.2em;
@@ -961,10 +973,21 @@ code, .dl-hash { padding: 2px 7px; }
 .vrow-btn svg { transition: transform 0.18s ease; }
 .vrow-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
 
-/* Expanded description strip under its row */
-.vrow-detail[hidden] { display: none; }
+/* Expandable description strip under its row — smooth height fold.
+   tr > td > .vrow-fold > clip (overflow hidden; its height is animated by
+   script.js via the Web Animations API — grid-template-rows transitions
+   stall inside table rows in Chromium) > pad (paints the strip: background,
+   top hairline, padding). Rows are open by default (no-JS); script.js
+   collapses them on load. */
 .vrow-detail td {
+  padding: 0;
+  background: transparent;
+  border-top: 0;
+}
+.vrow-fold-clip { overflow: hidden; min-height: 0; }
+.vrow-fold-pad {
   background: var(--panel);
+  border-top: 1px solid var(--line);
   padding: 14px 18px 16px;
 }
 .vrow-detail p {
@@ -974,6 +997,15 @@ code, .dl-hash { padding: 2px 7px; }
   font-size: 0.9rem;
   line-height: 1.55;
 }
+.vrow-notes {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  max-width: 88ch;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.vrow-notes li + li { margin-top: 5px; }
 .rel-link {
   color: var(--emerald);
   font-size: 0.85rem;

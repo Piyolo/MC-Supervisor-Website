@@ -4,23 +4,38 @@
    ========================================================================== */
 
 // ============================================================
-// INSTALLER_URL — where the download button points.
+// INSTALLER — metadata for the latest release. Keep the visible
+// text in index.html, versions.html and releases.html in sync
+// when shipping a new version.
 //
-// Public URL of MC-Supervisor-v1.0.2-setup.exe in the Cloudflare R2 bucket.
-// See website/README.md for the Cloudflare R2 + Pages guide.
+// Primary URL: the v1.0.2 GitHub Release asset.
+// Mirror URL:  the same installer in the Cloudflare R2 bucket
+//              (see website/README.md for the R2 + Pages guide).
 // ============================================================
-const INSTALLER_URL = "https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.2-setup.exe";
+const INSTALLER_VERSION = "v1.0.2";
+const INSTALLER_SIZE = "8.92 MB"; // 9,352,866 bytes
+const INSTALLER_URL = "https://github.com/Piyolo/MC-Supervisor/releases/download/v1.0.2/MC-Supervisor-v1.0.2-setup.exe";
+const INSTALLER_MIRROR_URL = "https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.2-setup.exe";
 
-// SHA-256 of the uploaded MC-Supervisor-v1.0.2-setup.exe (keep the visible text in
+// SHA-256 of MC-Supervisor-v1.0.2-setup.exe (keep the visible text in
 // index.html and versions.html in sync when recompiling).
 const INSTALLER_SHA256 = "4df509ee100c20851ead2f75bb6d7dc3979d6e67b4c2c4a31aebad4b7b233e1a";
 
 (function () {
   "use strict";
 
-  /* ---------- Download buttons → INSTALLER_URL ---------- */
+  /* ---------- Download + mirror buttons ---------- */
   document.querySelectorAll("#download-btn, [data-download]").forEach(function (el) {
     el.setAttribute("href", INSTALLER_URL);
+  });
+  document.querySelectorAll("[data-mirror]").forEach(function (el) {
+    el.setAttribute("href", INSTALLER_MIRROR_URL);
+  });
+  document.querySelectorAll("[data-installer-version]").forEach(function (el) {
+    el.textContent = INSTALLER_VERSION;
+  });
+  document.querySelectorAll("[data-installer-size]").forEach(function (el) {
+    el.textContent = INSTALLER_SIZE;
   });
 
   /* ---------- Copy SHA-256 ---------- */
@@ -71,16 +86,52 @@ const INSTALLER_SHA256 = "4df509ee100c20851ead2f75bb6d7dc3979d6e67b4c2c4a31aebad
   }
 
   /* ---------- Release-notes row toggles (versions.html) ----------
-     The detail rows are visible by default (no-JS fallback); with JS we
-     collapse them and wire each chevron button to its row. */
+     Rows are open by default (no-JS fallback); on load we collapse them and
+     wire each chevron button to a smooth height fold. The fold runs on the
+     Web Animations API: CSS grid-template-rows transitions stall for ~600ms
+     inside table rows in Chromium. */
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const FOLD_MS = 340;
+  const FOLD_EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
+
   document.querySelectorAll(".vrow-btn").forEach(function (btn) {
     const row = document.getElementById(btn.getAttribute("aria-controls"));
-    if (!row) return;
-    row.hidden = true;
+    const clip = row && row.querySelector(".vrow-fold-clip");
+    if (!clip) return;
+
+    // Collapse on load (rows ship open for no-JS readers).
+    clip.style.height = "0px";
+    btn.setAttribute("aria-expanded", "false");
+
     btn.addEventListener("click", function () {
-      const opening = row.hidden;
-      row.hidden = !opening;
-      btn.setAttribute("aria-expanded", opening ? "true" : "false");
+      const opening = btn.getAttribute("aria-expanded") !== "true";
+      const from = Math.round(clip.getBoundingClientRect().height);
+      clip.getAnimations().forEach(function (a) { a.cancel(); });
+
+      if (opening) {
+        row.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+        const to = clip.scrollHeight; // natural content height
+        if (reduceMotion.matches) { clip.style.height = ""; return; }
+        clip.style.height = ""; // underlying value = natural height
+        clip.animate(
+          [{ height: from + "px" }, { height: to + "px" }],
+          { duration: FOLD_MS, easing: FOLD_EASE }
+        );
+      } else {
+        row.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+        if (reduceMotion.matches) { clip.style.height = "0px"; return; }
+        clip.style.height = ""; // underlying = natural until the fold lands
+        const anim = clip.animate(
+          [{ height: from + "px" }, { height: "0px" }],
+          { duration: FOLD_MS, easing: FOLD_EASE, fill: "forwards" }
+        );
+        anim.onfinish = function () {
+          clip.style.height = "0px"; // pin collapsed, then release the fill
+          anim.cancel();
+        };
+      }
     });
   });
 

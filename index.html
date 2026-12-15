@@ -55,19 +55,20 @@
         <div class="dl-bar">
           <!-- href is set from INSTALLER_URL in script.js; the value below is a no-JS fallback -->
           <a class="btn btn-primary dl-btn" id="download-btn"
-             href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.2-setup.exe">
+             href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.0.2/MC-Supervisor-v1.0.2-setup.exe">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Download MC-Supervisor
           </a>
           <a class="btn" href="versions.html">View all versions →</a>
-          <!-- Keep this SHA-256 in sync with INSTALLER_SHA256 in script.js. -->
+          <!-- Keep this metadata in sync with script.js. -->
           <div class="dl-meta" id="download-meta">
-            <span class="mono">Windows 10/11 x64  •  8.92 MB  •  v1.0.2</span>
+            <span class="mono">Windows 10/11 x64  •  <span data-installer-size>8.92 MB</span>  •  <span data-installer-version>v1.0.2</span></span>
             <span class="dl-hash mono">SHA-256: 4df509ee100c20851ead2f75bb6d7dc3979d6e67b4c2c4a31aebad4b7b233e1a</span>
             <button class="btn-copy" id="copy-sha" type="button" aria-label="Copy SHA-256 hash">
               <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               <span>Copy</span>
             </button>
+            <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.2-setup.exe" data-mirror>Mirror: Cloudflare R2</a>
           </div>
         </div>
         <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
@@ -97,6 +98,7 @@
       <a class="footer-link" href="index.html#download-meta">SHA-256</a>
       <a class="footer-link" href="versions.html">Versions</a>
       <a class="footer-link" href="releases.html">Release logs</a>
+      <a class="footer-link" href="https://github.com/Piyolo/MC-Supervisor" target="_blank" rel="noopener">GitHub</a>
       <a class="footer-link" href="privacy.html">Privacy</a>
       <span class="footer-disclaimer">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
     </div>

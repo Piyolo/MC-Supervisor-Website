@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Versions & Downloads — MC-Supervisor</title>
-  <meta name="description" content="Every release of MC-Supervisor for Windows — version, release date, installer size, and architecture, with direct downloads.">
+  <meta name="description" content="Download the latest MC-Supervisor release for Windows with its size and SHA-256 checksum. Earlier versions are kept below as release history.">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -46,23 +46,24 @@
     <section class="v-hero">
       <div class="container">
         <h1>Versions & Downloads</h1>
-        <p class="hero-sum">Every release of MC-Supervisor for Windows. Download the latest
-        build or pick an earlier version.</p>
+        <p class="hero-sum">Download the latest build of MC-Supervisor for Windows. Earlier
+        versions are kept below as release history only.</p>
 
         <div class="dl-bar">
           <!-- href is set from INSTALLER_URL in script.js; the value below is a no-JS fallback -->
           <a class="btn btn-primary dl-btn" id="download-btn" data-download
-             href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.2-setup.exe">
+             href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.0.2/MC-Supervisor-v1.0.2-setup.exe">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Download MC-Supervisor
           </a>
           <div class="dl-meta" id="download-meta">
-            <span class="mono">Windows 10/11 x64  •  8.92 MB  •  v1.0.2</span>
+            <span class="mono">Windows 10/11 x64  •  <span data-installer-size>8.92 MB</span>  •  <span data-installer-version>v1.0.2</span></span>
             <span class="dl-hash mono">SHA-256: 4df509ee100c20851ead2f75bb6d7dc3979d6e67b4c2c4a31aebad4b7b233e1a</span>
             <button class="btn-copy" id="copy-sha" type="button" aria-label="Copy SHA-256 hash">
               <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               <span>Copy</span>
             </button>
+            <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.2-setup.exe" data-mirror>Mirror: Cloudflare R2</a>
           </div>
         </div>
         <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
@@ -102,79 +103,99 @@
             <tbody>
               <tr>
                 <td><span class="vtable-ver"><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.0.2 <span class="badge badge-latest">LATEST</span></span></td>
-                <td class="vtable-date">12/16/2026</td>
+                <td class="vtable-date">12/15/2026</td>
                 <td class="vtable-size">8.92 MB</td>
                 <td class="vtable-arch">x64</td>
                 <td class="vtable-dl">
-                  <a class="btn btn-primary dl-btn" data-download href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.2-setup.exe">
+                  <a class="btn btn-primary dl-btn" data-download href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.0.2/MC-Supervisor-v1.0.2-setup.exe">
                     <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     Download
                   </a>
+                  <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.2-setup.exe" data-mirror>R2 mirror</a>
                 </td>
                 <td class="vtable-toggle">
-                  <button type="button" class="vrow-btn" aria-expanded="false" aria-controls="notes-102" aria-label="Show release notes for v1.0.2">
+                  <button type="button" class="vrow-btn" aria-expanded="true" aria-controls="notes-102" aria-label="Show release notes for v1.0.2">
                     <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </button>
                 </td>
               </tr>
               <tr class="vrow-detail" id="notes-102">
                 <td colspan="6">
-                  <p>The full patch cycle finalized: a rebuilt Java Runtimes pane with a Temurin
-                  catalog and manual pickers, exact-JDK validation for create and launch, real
-                  Playit tunnel hostnames in Join Address, hub fixes, and ghost-server/path
-                  hardening.</p>
+                  <div class="vrow-fold"><div class="vrow-fold-clip"><div class="vrow-fold-pad">
+                  <p>Bug fixes and UX upgrades: deleted servers stay deleted across restarts,
+                  Java validation and runtime scanning share one Java 8–25 rule set, and the
+                  Java tab and disk-backed views gained clearer sections and targeted Refresh
+                  buttons.</p>
+                  <ul class="vrow-notes">
+                    <li>Fixed deleted servers reappearing after restart when
+                    <span class="mono">app_settings.toml</span> retained the deleted
+                    <span class="mono">server_dir</span>.</li>
+                    <li>Unified Java validation with runtime scanning
+                    (<span class="mono">Java 8–25</span>), so installed JDK 25 and workspace
+                    Temurin runtimes satisfy Java 21 requirements cleanly.</li>
+                    <li>Reworked the <strong>Java</strong> tab into
+                    <strong>Detected on this computer</strong> and
+                    <strong>Managed runtimes</strong>, plus added targeted
+                    <strong>Refresh</strong> buttons across disk-backed views
+                    (<em>Java</em>, <em>Home &amp; Projects</em>, <em>Playit Tunnels</em>,
+                    <em>Players &amp; Access</em>, <em>Versions</em>, <em>Worlds</em>).</li>
+                    <li>Added the v1.0.2 installer download link
+                    (<span class="mono">8.92 MB</span>) and SHA-256 checksum
+                    (<span class="mono">4df509ee100c20851ead2f75bb6d7dc3979d6e67b4c2c4a31aebad4b7b233e1a</span>).</li>
+                  </ul>
                   <a class="rel-link" href="releases.html#v1.0.2">View release logs →</a>
+                  </div></div></div>
                 </td>
               </tr>
               <tr>
-                <td><span class="vtable-ver"><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.0.1</span></td>
+                <td><span class="vtable-ver"><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.0.1 <span class="badge">Superseded by v1.0.2</span></span></td>
                 <td class="vtable-date">12/15/2026</td>
                 <td class="vtable-size">8.92 MB</td>
                 <td class="vtable-arch">x64</td>
                 <td class="vtable-dl">
-                  <a class="btn btn-primary dl-btn" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.1-setup.exe">
-                    <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Download
-                  </a>
+                  <span class="vtable-off">Use v1.0.2</span>
                 </td>
                 <td class="vtable-toggle">
-                  <button type="button" class="vrow-btn" aria-expanded="false" aria-controls="notes-101" aria-label="Show release notes for v1.0.1">
+                  <button type="button" class="vrow-btn" aria-expanded="true" aria-controls="notes-101" aria-label="Show release notes for v1.0.1">
                     <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </button>
                 </td>
               </tr>
               <tr class="vrow-detail" id="notes-101">
                 <td colspan="6">
-                  <p>A focused patch release: background Java scanning with a refreshable Java
-                  Runtimes pane, exact-JDK checks when creating and launching servers, real
-                  Playit tunnel hostnames in your Join Address, and a fix that stops deleted
-                  servers from coming back as ghost cards.</p>
+                  <div class="vrow-fold"><div class="vrow-fold-clip"><div class="vrow-fold-pad">
+                  <p>Superseded by v1.0.2 — kept for changelog transparency only. This release
+                  covered the deleted-server reappearing fix, the Java 25 validation fix, the
+                  Java tab rework (Detected on this computer and Managed runtimes), and the
+                  targeted Refresh buttons across disk-backed views. No installer is offered
+                  for this version; download v1.0.2 above.</p>
                   <a class="rel-link" href="releases.html#v1.0.1">View release logs →</a>
+                  </div></div></div>
                 </td>
               </tr>
               <tr>
-                <td><span class="vtable-ver"><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.0.0</span></td>
+                <td><span class="vtable-ver"><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.0.0 <span class="badge">Archived</span></span></td>
                 <td class="vtable-date">12/13/2026</td>
                 <td class="vtable-size">8.89 MB</td>
                 <td class="vtable-arch">x64</td>
                 <td class="vtable-dl">
-                  <a class="btn btn-primary dl-btn" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.0-setup.exe">
-                    <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Download
-                  </a>
+                  <span class="vtable-off">Use v1.0.2</span>
                 </td>
                 <td class="vtable-toggle">
-                  <button type="button" class="vrow-btn" aria-expanded="false" aria-controls="notes-100" aria-label="Show release notes for v1.0.0">
+                  <button type="button" class="vrow-btn" aria-expanded="true" aria-controls="notes-100" aria-label="Show release notes for v1.0.0">
                     <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </button>
                 </td>
               </tr>
               <tr class="vrow-detail" id="notes-100">
                 <td colspan="6">
-                  <p>The first public release of MC-Supervisor — one window for local PaperMC
-                  servers: create, run, live console, backups, plugins, worlds, version
-                  switching, and a Playit.gg tunnel.</p>
+                  <div class="vrow-fold"><div class="vrow-fold-clip"><div class="vrow-fold-pad">
+                  <p>Archived — the first public release of MC-Supervisor, kept for changelog
+                  transparency only: one window for local PaperMC servers with create, run,
+                  live console, backups, plugins, worlds, version switching, and a Playit.gg
+                  tunnel. No installer is offered for this version; download v1.0.2 above.</p>
                   <a class="rel-link" href="releases.html#v1.0.0">View release logs →</a>
+                  </div></div></div>
                 </td>
               </tr>
             </tbody>
@@ -217,6 +238,7 @@
       <a class="footer-link" href="index.html#download-meta">SHA-256</a>
       <a class="footer-link" href="versions.html">Versions</a>
       <a class="footer-link" href="releases.html">Release logs</a>
+      <a class="footer-link" href="https://github.com/Piyolo/MC-Supervisor" target="_blank" rel="noopener">GitHub</a>
       <a class="footer-link" href="privacy.html">Privacy</a>
       <span class="footer-disclaimer">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
     </div>
