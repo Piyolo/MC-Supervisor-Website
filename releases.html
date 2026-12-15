@@ -56,13 +56,55 @@
     <section class="v-section" id="logs">
       <div class="container">
 
+        <!-- ---------- v1.0.2 ---------- -->
+        <article class="rel px-step" id="v1.0.2">
+          <header class="rel-head">
+            <h2><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.0.2</h2>
+            <span class="badge badge-latest">LATEST</span>
+            <span class="rel-date mono">12/16/2026</span>
+            <a class="btn btn-primary dl-btn rel-dl" data-download href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.2-setup.exe">
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download
+            </a>
+          </header>
+          <p class="rel-sum">The full patch cycle finalized: a rebuilt Java Runtimes pane with a
+          Temurin catalog and manual pickers, exact-JDK validation when creating and launching
+          servers, real Playit tunnel hostnames in your Join Address, hub fixes, and
+          ghost-server/path hardening.</p>
+
+          <h3>Changes in this release</h3>
+          <ul class="rel-list">
+            <li><strong>Java Runtimes pane rebuilt</strong> — system-Java Scan and Browse run
+            independently (one slow walk never blocks the other), a managed Eclipse Temurin
+            catalog supports download and remove, and manual pickers let you point at any
+            system Java or Temurin executable; all runtime cards share one uniform width.</li>
+            <li><strong>Exact-JDK validation</strong> — Create Server and server launches now
+            validate against the exact Java major the chosen Minecraft version requires,
+            preferring a matching Temurin system install over other vendors; a newer major is
+            never substituted for an older requirement.</li>
+            <li><strong>Playit tunnel hostnames</strong> — the public tunnel hostname is
+            resolved through the Playit API, saved to <span class="mono">workspace.json</span>,
+            and shown in the Join Address badge; a real hostname supersedes any legacy raw-IP
+            address, and a stale auto-saved IP can no longer outrank it.</li>
+            <li><strong>Hub fixes</strong> — the header and Tunnels buttons show a spinner for
+            the full RefreshHub round-trip, and deleting a server forgets its remembered
+            folder so a removed server can never be resurrected as an empty card.</li>
+            <li><strong>Manual Refresh</strong> — one spinner now covers targets, version list,
+            jar cache, and the Java scan; the build-list guard drops so the selected version's
+            builds reload.</li>
+            <li><strong>Path fix</strong> — the <span class="mono">updates</span> sidecar folder
+            resolves relative to the app's config directory, not wherever the process was
+            launched from.</li>
+            <li>Installer and app version bumped to <span class="mono">1.0.2</span>.</li>
+          </ul>
+        </article>
+
         <!-- ---------- v1.0.1 ---------- -->
         <article class="rel px-step" id="v1.0.1">
           <header class="rel-head">
             <h2><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.0.1</h2>
-            <span class="badge badge-latest">LATEST</span>
             <span class="rel-date mono">12/15/2026</span>
-            <a class="btn btn-primary dl-btn rel-dl" data-download href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.1-setup.exe">
+            <a class="btn btn-primary dl-btn rel-dl" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.1-setup.exe">
               <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Download
             </a>

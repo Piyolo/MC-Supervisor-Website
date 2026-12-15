@@ -6,14 +6,14 @@
 // ============================================================
 // INSTALLER_URL — where the download button points.
 //
-// Public URL of MC-Supervisor-v1.0.1-setup.exe in the Cloudflare R2 bucket.
+// Public URL of MC-Supervisor-v1.0.2-setup.exe in the Cloudflare R2 bucket.
 // See website/README.md for the Cloudflare R2 + Pages guide.
 // ============================================================
-const INSTALLER_URL = "https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.1-setup.exe";
+const INSTALLER_URL = "https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.2-setup.exe";
 
-// SHA-256 of the uploaded MC-Supervisor-v1.0.1-setup.exe (keep the visible text in
+// SHA-256 of the uploaded MC-Supervisor-v1.0.2-setup.exe (keep the visible text in
 // index.html and versions.html in sync when recompiling).
-const INSTALLER_SHA256 = "9f2d16930e3762b8c67231d3ef1d2bfe59533f7f1035b954670ee00e71f20194";
+const INSTALLER_SHA256 = "4df509ee100c20851ead2f75bb6d7dc3979d6e67b4c2c4a31aebad4b7b233e1a";
 
 (function () {
   "use strict";
