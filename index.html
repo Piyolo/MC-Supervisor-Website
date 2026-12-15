@@ -44,46 +44,132 @@
 
   <main id="main">
 
-    <!-- ============ Hero + download bar ============ -->
+    <!-- ============ Hero + download bar (2-col on desktop) ============ -->
     <section class="hero" id="download">
       <div class="container">
-        <h1>Host Minecraft servers locally.<br>Zero queues, full control.</h1>
-        <p class="hero-sum">MC-Supervisor is a native desktop app for Windows, written in Rust (egui).
-        It runs PaperMC on your own hardware — lifecycle controls, live console, version switching,
-        world backups, and a Playit.gg tunnel in one window.</p>
+        <div class="hero-grid">
 
-        <div class="dl-bar">
-          <!-- href is set from INSTALLER_URL in script.js; the value below is a no-JS fallback -->
-          <a class="btn btn-primary dl-btn" id="download-btn"
-             href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.0-setup.exe">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Download MC-Supervisor
-          </a>
-          <a class="btn" href="versions.html">View all versions →</a>
-          <!-- Keep this SHA-256 in sync with INSTALLER_SHA256 in script.js. -->
-          <div class="dl-meta" id="download-meta">
-            <span class="mono">Windows 10/11 x64  •  8.89 MB  •  v1.0.0</span>
-            <span class="dl-hash mono">SHA-256: 1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dcbdb7249c18</span>
-            <button class="btn-copy" id="copy-sha" type="button" aria-label="Copy SHA-256 hash">
-              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <span>Copy</span>
-            </button>
+          <div class="hero-copy">
+            <h1>Host Minecraft servers locally.<br>Zero queues, full control.</h1>
+            <p class="hero-sum">MC-Supervisor is a native desktop app for Windows, written in Rust (egui).
+            It runs PaperMC on your own hardware — lifecycle controls, live console, version switching,
+            world backups, and a Playit.gg tunnel in one window.</p>
+
+            <div class="dl-bar">
+              <!-- href is set from INSTALLER_URL in script.js; the value below is a no-JS fallback -->
+              <a class="btn btn-primary dl-btn" id="download-btn"
+                 href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.0-setup.exe">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Download MC-Supervisor
+              </a>
+              <a class="btn" href="versions.html">View all versions →</a>
+              <!-- Keep this SHA-256 in sync with INSTALLER_SHA256 in script.js. -->
+              <div class="dl-meta" id="download-meta">
+                <span class="mono">Windows 10/11 x64  •  8.89 MB  •  v1.0.0</span>
+                <span class="dl-hash mono">SHA-256: 1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dcbdb7249c18</span>
+                <button class="btn-copy" id="copy-sha" type="button" aria-label="Copy SHA-256 hash">
+                  <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </div>
+            <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+
+            <details class="smartnote">
+              <summary>Browser &amp; SmartScreen download note</summary>
+              <p>This installer is new and unsigned, so Chrome and Edge may block the download with
+              <strong>“Suspicious download blocked”</strong> or warn that
+              <strong>“MC-Supervisor-v1.0.0-setup.exe isn’t commonly downloaded”</strong>.
+              To keep it, open your downloads list (<span class="mono">Ctrl+J</span>), open the file’s
+              <strong>⋯</strong> menu, and choose <strong>Keep</strong> / <strong>Keep anyway</strong>
+              (Chrome: <strong>Download dangerous file</strong>; the wording varies slightly by browser
+              version). If Windows SmartScreen then shows “Windows protected your PC”, click
+              <strong>More info → Run anyway</strong>. Verify the SHA-256 hash above and only run the
+              installer if it matches.</p>
+            </details>
           </div>
-        </div>
-        <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
 
-        <details class="smartnote">
-          <summary>Browser &amp; SmartScreen download note</summary>
-          <p>This installer is new and unsigned, so Chrome and Edge may block the download with
-          <strong>“Suspicious download blocked”</strong> or warn that
-          <strong>“MC-Supervisor-v1.0.0-setup.exe isn’t commonly downloaded”</strong>.
-          To keep it, open your downloads list (<span class="mono">Ctrl+J</span>), open the file’s
-          <strong>⋯</strong> menu, and choose <strong>Keep</strong> / <strong>Keep anyway</strong>
-          (Chrome: <strong>Download dangerous file</strong>; the wording varies slightly by browser
-          version). If Windows SmartScreen then shows “Windows protected your PC”, click
-          <strong>More info → Run anyway</strong>. Verify the SHA-256 hash above and only run the
-          installer if it matches.</p>
-        </details>
+          <!-- Right column: Minecraft server live card / voxel stack -->
+          <div class="hero-visual">
+            <div class="server-card px-step" aria-label="Example Minecraft server status card">
+              <div class="sc-head">
+                <span class="sc-icon" aria-hidden="true">
+                  <!-- Pixel server icon: emerald core in an obsidian/slate frame -->
+                  <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <rect width="16" height="16" fill="#1E293B"/>
+                    <rect x="1" y="1" width="14" height="14" fill="#334155"/>
+                    <rect x="2" y="2" width="2" height="2" fill="#1E293B"/>
+                    <rect x="12" y="3" width="2" height="2" fill="#1E293B"/>
+                    <rect x="3" y="12" width="2" height="2" fill="#1E293B"/>
+                    <rect x="11" y="11" width="2" height="2" fill="#1E293B"/>
+                    <rect x="4" y="4" width="8" height="8" fill="#059669"/>
+                    <rect x="5" y="5" width="6" height="6" fill="#10B981"/>
+                    <rect x="5" y="5" width="3" height="3" fill="#34D399"/>
+                    <rect x="9" y="9" width="2" height="2" fill="#047857"/>
+                  </svg>
+                </span>
+                <span class="sc-id">
+                  <span class="sc-name">mcgraw-peru</span>
+                  <span class="sc-motd">Survival Season 4 • Paper 1.21.4</span>
+                </span>
+                <span class="sc-ping" title="Ping: 20/20">
+                  <svg width="23" height="14" viewBox="0 0 23 14" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+                    <rect x="0" y="10" width="3" height="4"/>
+                    <rect x="5" y="7" width="3" height="7"/>
+                    <rect x="10" y="4" width="3" height="10"/>
+                    <rect x="15" y="2" width="3" height="12"/>
+                    <rect x="20" y="0" width="3" height="14"/>
+                  </svg>
+                  <span>20/20</span>
+                </span>
+              </div>
+
+              <div class="sc-body">
+                <dl class="sc-meta">
+                  <div class="sc-row"><dt>players</dt><dd><span class="ok">6/20</span> online</dd></div>
+                  <div class="sc-row"><dt>address</dt><dd>mcgraw-peru.tun.ply.gg</dd></div>
+                  <div class="sc-row"><dt>runtime</dt><dd>Java 21 • 0ms Queue</dd></div>
+                </dl>
+                <span class="sc-stack" aria-hidden="true">
+                  <!-- Isometric voxel block: emerald cube, pixel-stepped faces -->
+                  <svg viewBox="0 0 16 12" shape-rendering="crispEdges">
+                    <rect x="6" y="0" width="4" height="1" fill="#6EE7B7"/>
+                    <rect x="4" y="1" width="8" height="1" fill="#34D399"/>
+                    <rect x="2" y="2" width="12" height="1" fill="#34D399"/>
+                    <rect x="0" y="3" width="16" height="1" fill="#34D399"/>
+                    <rect x="2" y="4" width="12" height="1" fill="#34D399"/>
+                    <rect x="4" y="5" width="8" height="1" fill="#34D399"/>
+                    <rect x="6" y="6" width="4" height="1" fill="#34D399"/>
+                    <rect x="0" y="4" width="2" height="1" fill="#059669"/>
+                    <rect x="0" y="5" width="4" height="1" fill="#059669"/>
+                    <rect x="0" y="6" width="6" height="1" fill="#059669"/>
+                    <rect x="0" y="7" width="8" height="1" fill="#059669"/>
+                    <rect x="1" y="8" width="7" height="1" fill="#059669"/>
+                    <rect x="3" y="9" width="5" height="1" fill="#059669"/>
+                    <rect x="5" y="10" width="3" height="1" fill="#059669"/>
+                    <rect x="7" y="11" width="1" height="1" fill="#059669"/>
+                    <rect x="14" y="4" width="2" height="1" fill="#047857"/>
+                    <rect x="12" y="5" width="4" height="1" fill="#047857"/>
+                    <rect x="10" y="6" width="6" height="1" fill="#047857"/>
+                    <rect x="8" y="7" width="8" height="1" fill="#047857"/>
+                    <rect x="8" y="8" width="7" height="1" fill="#047857"/>
+                    <rect x="8" y="9" width="5" height="1" fill="#047857"/>
+                    <rect x="8" y="10" width="3" height="1" fill="#047857"/>
+                    <rect x="8" y="11" width="1" height="1" fill="#047857"/>
+                  </svg>
+                </span>
+              </div>
+
+              <div class="sc-foot">
+                <span class="px-badge b-paper">PaperMC</span>
+                <span class="px-badge b-purpur">Purpur</span>
+                <span class="px-badge b-java">Java 8–25</span>
+                <span class="px-badge b-playit">Playit.gg</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
   </main>

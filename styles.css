@@ -64,7 +64,7 @@ main,
   z-index: 1;
 }
 
-h1, h2, h3 { margin: 0 0 0.5em; letter-spacing: -0.025em; line-height: 1.15; }
+h1, h2, h3 { margin: 0 0 0.5em; letter-spacing: -0.025em; line-height: 1.15; text-wrap: balance; }
 h1 { font-size: clamp(2.15rem, 5vw, 3.3rem); font-weight: 800; }
 h2 { font-size: clamp(1.55rem, 3.2vw, 2.1rem); font-weight: 750; margin-bottom: 0.9em; }
 h3 { font-size: 1.06rem; font-weight: 700; }
@@ -253,10 +253,29 @@ body.home .hero {
   padding: 28px 0;
   min-height: 0;
 }
-@media (min-width: 901px) {
+
+/* Hero grid — single column by default; 2-column split on desktop >960px
+   (left = headline + download CTA + SHA-256 bar, right = server live card). */
+.hero-grid {
+  display: grid;
+  gap: 36px;
+  align-items: center;
+}
+
+@media (min-width: 961px) {
   body.home {
     height: 100vh;
     overflow: hidden;
+  }
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 44px;
+  }
+  /* Headline must hold each sentence on one line inside the left column
+     (tuned for Segoe UI fallback metrics at ~15.8em per sentence). */
+  body.home .hero h1 {
+    font-size: clamp(1.75rem, 2.4vw, 2.15rem);
+    max-width: none;
   }
 }
 
@@ -459,7 +478,9 @@ body.home .hero {
   padding: 26px;
   background: var(--card);
 }
-.ed-free h3 { display: flex; align-items: baseline; gap: 12px; font-size: 1.15rem; }
+.ed-free h3 { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; }
+.ed-free h3 svg.px-ico { margin-right: 0; }
+.ed-free h3 .ed-price { margin-left: 2px; }
 .ed-price { color: var(--emerald); font-size: 0.95em; }
 
 .ed-list {
@@ -566,7 +587,7 @@ body.home .hero {
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .section, .hero, .showcase { min-height: auto; }
 }
 
@@ -784,4 +805,212 @@ body.home .hero {
 .about-point .mono { color: var(--emerald); }
 @media (max-width: 720px) {
   .about-points { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   Minecraft visual identity — pixel-stepped cards, badges, pixel-art slots
+   Applied on top of the flat engineering-tool tokens. Radius rule:
+   showcase cards = pixel-stepped corners, controls/badges = 6–8px,
+   icon slots = square (inventory-slot reference).
+   ========================================================================== */
+
+/* ---------- Pixel-stepped corners ----------
+   Crisp 2-step staircase cut instead of a radius. The card background is the
+   hairline; an inset ::before (z-index -1, painted under content) is the fill.
+   Defined last so it wins the background/border tie against component rules. */
+.px-step {
+  --pxs: 6px;
+  position: relative;
+  z-index: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--line);
+  clip-path: polygon(
+    0 calc(var(--pxs) * 2),
+    var(--pxs) calc(var(--pxs) * 2),
+    var(--pxs) var(--pxs),
+    calc(var(--pxs) * 2) var(--pxs),
+    calc(var(--pxs) * 2) 0,
+    calc(100% - var(--pxs) * 2) 0,
+    calc(100% - var(--pxs) * 2) var(--pxs),
+    calc(100% - var(--pxs)) var(--pxs),
+    calc(100% - var(--pxs)) calc(var(--pxs) * 2),
+    100% calc(var(--pxs) * 2),
+    100% calc(100% - var(--pxs) * 2),
+    calc(100% - var(--pxs)) calc(100% - var(--pxs) * 2),
+    calc(100% - var(--pxs)) calc(100% - var(--pxs)),
+    calc(100% - var(--pxs) * 2) calc(100% - var(--pxs)),
+    calc(100% - var(--pxs) * 2) 100%,
+    calc(var(--pxs) * 2) 100%,
+    calc(var(--pxs) * 2) calc(100% - var(--pxs)),
+    var(--pxs) calc(100% - var(--pxs)),
+    var(--pxs) calc(100% - var(--pxs) * 2),
+    0 calc(100% - var(--pxs) * 2)
+  );
+}
+.px-step::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--px-fill, var(--card));
+}
+
+/* ---------- Inline pixel-art icons ---------- */
+svg.px-ico {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  flex: none;
+  vertical-align: -4px;
+  margin-right: 7px;
+}
+svg.px-ico-sm {
+  width: 17px;
+  height: 17px;
+  display: inline-block;
+  flex: none;
+  vertical-align: -3px;
+  margin-right: 6px;
+}
+
+/* Inventory-slot frame for pixel icons on feature cards */
+.px-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  background: #0A0E13;
+  margin-bottom: 13px;
+}
+.px-slot svg { width: 18px; height: 18px; display: block; }
+
+/* ---------- Pixel-dot badges (PaperMC / Purpur / Java / Playit.gg) ---------- */
+.px-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 9px;
+  white-space: nowrap;
+}
+.px-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: var(--dot, var(--emerald));
+}
+.px-badge:hover { color: var(--text); border-color: var(--line-hover); text-decoration: none; }
+.b-paper  { --dot: #10B981; }
+.b-purpur { --dot: #A855F7; }
+.b-java   { --dot: #F59E0B; }
+.b-playit { --dot: #38BDF8; }
+.b-port   { --dot: #38BDF8; }
+.b-latest { --dot: #10B981; }
+
+/* ---------- Server live card (index hero, workflow) ---------- */
+.server-card { --px-fill: var(--surface); }
+
+.sc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 14px 16px;
+}
+.sc-icon {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: 1px solid var(--line);
+  background: #0A0E13;
+}
+.sc-icon svg { display: block; width: 100%; height: 100%; }
+.sc-id { display: flex; flex-direction: column; gap: 1px; min-width: 150px; flex: 1; }
+.sc-name {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.sc-motd {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sc-ping {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  color: #34D399;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.sc-ping svg { display: block; }
+
+.sc-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+}
+.sc-meta { display: grid; gap: 6px; margin: 0; min-width: 0; }
+.sc-row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+.sc-row dt { color: var(--text-faint); }
+.sc-row dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.sc-row dd .ok { color: #34D399; }
+
+.sc-stack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  flex: none;
+  border: 1px solid var(--line);
+  background: #0A0E13;
+}
+.sc-stack svg { display: block; width: 46px; height: 46px; }
+
+.sc-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Workflow: PvPTestServer demo card ---------- */
+.sc-demo .sc-row { grid-template-columns: 74px minmax(0, 1fr); }
+
+/* ---------- Small-screen adjustments for the new pieces ---------- */
+@media (max-width: 560px) {
+  .sc-body { grid-template-columns: minmax(0, 1fr); }
+  .sc-stack { display: none; }
+  .sc-motd { white-space: normal; }
 }

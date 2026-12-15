@@ -115,6 +115,20 @@ const INSTALLER_SHA256 = "1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dc
   const EMERALD = "16, 185, 129";
   const PULSE_COUNT = 4;
 
+  /* Voxel atmosphere — chunk borders + drifting block particles.
+     Chunk = 16 grid cells (a Minecraft chunk is 16×16 blocks); the borders are
+     drawn once into the static grid cache. Particles are tiny pixel-aligned
+     squares that drift upward like XP orbs / enchantment particles. */
+  const CHUNK_CELLS = 16;
+  const CHUNK_ALPHA_V = 0.11; // vertical chunk hairlines (emerald)
+  const CHUNK_ALPHA_H = 0.09; // horizontal chunk hairlines (cyan)
+  const PARTICLE_COUNT = 26;
+  const PARTICLE_COLORS = [
+    "16, 185, 129",   // emerald
+    "56, 189, 248",   // diamond-cyan
+    "245, 158, 11",   // amber (XP orb)
+  ];
+
   const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
   const coarseMQ = window.matchMedia("(pointer: coarse)");
 
@@ -124,6 +138,7 @@ const INSTALLER_SHA256 = "1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dc
 
   const pointer = { x: 0, y: 0, tx: 0, ty: 0, alpha: 0, active: false, init: false };
   const pulses = [];
+  const particles = [];
 
   let viewW = 0;
   let viewH = 0;
@@ -188,6 +203,26 @@ const INSTALLER_SHA256 = "1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dc
     }
     lctx.stroke();
 
+    // Chunk borders: brighter emerald/cyan hairlines every 16 cells
+    // (F3+G chunk-grid reference), snapped to the same base-grid lines.
+    const chunkStep = CELL * CHUNK_CELLS * dpr;
+    lctx.lineWidth = weight;
+    lctx.strokeStyle = "rgba(16, 185, 129, " + CHUNK_ALPHA_V + ")";
+    lctx.beginPath();
+    for (let x = offset; x <= w; x += chunkStep) {
+      lctx.moveTo(x, 0);
+      lctx.lineTo(x, h);
+    }
+    lctx.stroke();
+
+    lctx.strokeStyle = "rgba(56, 189, 248, " + CHUNK_ALPHA_H + ")";
+    lctx.beginPath();
+    for (let y = offset; y <= h; y += chunkStep) {
+      lctx.moveTo(0, y);
+      lctx.lineTo(w, y);
+    }
+    lctx.stroke();
+
     // Fade the grid gently toward every edge (two multiplied linear masks).
     const stop = Math.min(0.45, (fadeBand() * dpr) / w);
     lctx.globalCompositeOperation = "destination-in";
@@ -238,6 +273,12 @@ const INSTALLER_SHA256 = "1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dc
       const px = off + Math.round(pulses[i].x) * CELL;
       const py = off + Math.round(pulses[i].y) * CELL;
       addRect(rects, px - 46, py - 46, 92, 92);
+    }
+    for (let i = 0; i < particles.length; i += 1) {
+      const p = particles[i];
+      if (p.y < -12 || p.y > viewH + 12) continue;
+      if (particleAlpha(p) < 0.012) continue;
+      addRect(rects, p.x, p.y, p.size, p.size);
     }
     return rects;
   }
@@ -291,6 +332,63 @@ const INSTALLER_SHA256 = "1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dc
       else if (p.x > maxX) { p.x = maxX; p.vx = -Math.abs(p.vx); }
       if (p.y < 1) { p.y = 1; p.vy = Math.abs(p.vy); }
       else if (p.y > maxY) { p.y = maxY; p.vy = -Math.abs(p.vy); }
+    }
+  }
+
+  /* ---------- Voxel particles (XP-orb style drift) ---------- */
+
+  function createParticle(atBottom) {
+    const bx = Math.random() * viewW;
+    return {
+      bx: bx,                                                  // base x (sway center)
+      x: bx,
+      y: atBottom ? viewH + 8 + Math.random() * 48 : Math.random() * viewH,
+      size: Math.random() < 0.62 ? 4 : 8,                     // crisp 4×4 / 8×8 px
+      color: PARTICLE_COLORS[(Math.random() * PARTICLE_COLORS.length) | 0],
+      speed: 6 + Math.random() * 9,                           // px/s upward
+      sway: 5 + Math.random() * 13,                           // horizontal drift amplitude
+      swayRate: 0.18 + Math.random() * 0.34,                  // sway frequency
+      phase: Math.random() * Math.PI * 2,
+      base: 0.08 + Math.random() * 0.1,                       // opacity 0.08–0.18
+      twinkle: 0.35 + Math.random() * 0.55,
+    };
+  }
+
+  function updateParticles(dt) {
+    for (let i = 0; i < particles.length; i += 1) {
+      const p = particles[i];
+      p.y -= p.speed * dt;
+      if (p.y < -12) {
+        particles[i] = createParticle(true);
+        continue;
+      }
+      if (p.bx < -24) p.bx = viewW + 16;
+      else if (p.bx > viewW + 24) p.bx = -16;
+      p.x = p.bx + Math.sin(elapsed * p.swayRate + p.phase) * p.sway;
+    }
+  }
+
+  function particleAlpha(p) {
+    const tw = 0.75 + 0.25 * Math.sin(elapsed * p.twinkle + p.phase * 2);
+    return p.base * tw * edgeFade(p.x, p.y);
+  }
+
+  function drawParticles() {
+    for (let i = 0; i < particles.length; i += 1) {
+      const p = particles[i];
+      const alpha = particleAlpha(p);
+      if (alpha < 0.012 || p.y < -12) continue;
+      ctx.globalAlpha = Math.min(1, alpha);
+      ctx.fillStyle = "rgb(" + p.color + ")";
+      // Round to whole CSS px so the squares stay pixel-aligned at any DPR.
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function clampParticles() {
+    for (let i = 0; i < particles.length; i += 1) {
+      particles[i].bx = Math.min(Math.max(particles[i].bx, 4), Math.max(4, viewW - 4));
     }
   }
 
@@ -438,6 +536,7 @@ const INSTALLER_SHA256 = "1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dc
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     updatePulses(dt);
+    updateParticles(dt);
 
     if (needsFull) {
       ctx.clearRect(0, 0, viewW, viewH);
@@ -452,6 +551,7 @@ const INSTALLER_SHA256 = "1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dc
     prevRects = rects;
 
     drawPulses();
+    drawParticles();
     drawCellHighlight();
     drawCursorInfluence();
 
@@ -486,6 +586,7 @@ const INSTALLER_SHA256 = "1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dc
     canvas.height = Math.round(viewH * dpr);
     buildGrid();
     clampPulses();
+    clampParticles();
     needsFull = true;
     if (!rafId) drawStaticFrame();
   }
@@ -515,6 +616,7 @@ const INSTALLER_SHA256 = "1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dc
   // Initial paint: static grid first, then ambient pulses if motion is allowed.
   resize();
   for (let i = 0; i < PULSE_COUNT; i += 1) pulses.push(createPulse());
+  for (let i = 0; i < PARTICLE_COUNT; i += 1) particles.push(createParticle(false));
 
   window.addEventListener("resize", function () {
     if (resizeRaf) return;
