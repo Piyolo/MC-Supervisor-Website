@@ -924,3 +924,125 @@ code, .dl-hash { padding: 2px 7px; }
   background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 4px),
                     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 4px);
 }
+
+/* ---------- Release notes: row toggles, inline descriptions, logs page ---------- */
+
+/* Screen-reader-only text (e.g. the empty notes column header) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Chevron toggle in the far-right table column */
+.vtable-toggle { width: 56px; text-align: right; }
+.vrow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.vrow-btn:hover { color: var(--text); border-color: var(--line-hover); }
+.vrow-btn:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
+.vrow-btn svg { transition: transform 0.18s ease; }
+.vrow-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* Expanded description strip under its row */
+.vrow-detail[hidden] { display: none; }
+.vrow-detail td {
+  background: var(--panel);
+  padding: 14px 18px 16px;
+}
+.vrow-detail p {
+  margin: 0 0 8px;
+  max-width: 88ch;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.rel-link {
+  color: var(--emerald);
+  font-size: 0.85rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.rel-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.vtable-more { margin: 14px 0 0; }
+
+/* Release-log entries (releases.html) */
+.rel { padding: 24px 26px; margin-bottom: 22px; }
+.rel-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-bottom: 12px;
+}
+.rel-head h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rel-date { color: var(--text-faint); font-size: 0.82rem; }
+.rel-dl { margin-left: auto; }
+.rel-sum {
+  margin: 0;
+  max-width: 78ch;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+.rel h3 {
+  margin: 18px 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.rel-list li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.rel-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  background: var(--emerald);
+}
+.rel-list strong { color: var(--text); font-weight: 600; }
+.rel-list .mono { color: var(--emerald); }
+
+@media (max-width: 560px) {
+  .rel { padding: 18px 16px; }
+  .rel-dl { margin-left: 0; }
+}

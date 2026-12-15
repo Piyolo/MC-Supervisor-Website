@@ -6,14 +6,14 @@
 // ============================================================
 // INSTALLER_URL — where the download button points.
 //
-// Public URL of MC-Supervisor-v1.0.0-setup.exe in the Cloudflare R2 bucket.
+// Public URL of MC-Supervisor-v1.0.1-setup.exe in the Cloudflare R2 bucket.
 // See website/README.md for the Cloudflare R2 + Pages guide.
 // ============================================================
-const INSTALLER_URL = "https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.0-setup.exe";
+const INSTALLER_URL = "https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.1-setup.exe";
 
-// SHA-256 of the uploaded MC-Supervisor-v1.0.0-setup.exe (keep the visible text in
+// SHA-256 of the uploaded MC-Supervisor-v1.0.1-setup.exe (keep the visible text in
 // index.html and versions.html in sync when recompiling).
-const INSTALLER_SHA256 = "1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dcbdb7249c18";
+const INSTALLER_SHA256 = "9f2d16930e3762b8c67231d3ef1d2bfe59533f7f1035b954670ee00e71f20194";
 
 (function () {
   "use strict";
@@ -69,6 +69,20 @@ const INSTALLER_SHA256 = "1844652cd6ded3e20a38e7b01447ce9757cf442e8485d93ceac0dc
         });
     });
   }
+
+  /* ---------- Release-notes row toggles (versions.html) ----------
+     The detail rows are visible by default (no-JS fallback); with JS we
+     collapse them and wire each chevron button to its row. */
+  document.querySelectorAll(".vrow-btn").forEach(function (btn) {
+    const row = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!row) return;
+    row.hidden = true;
+    btn.addEventListener("click", function () {
+      const opening = row.hidden;
+      row.hidden = !opening;
+      btn.setAttribute("aria-expanded", opening ? "true" : "false");
+    });
+  });
 
   /* ---------- Mobile nav toggle ---------- */
   const navToggle = document.getElementById("nav-toggle");

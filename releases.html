@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Release Logs — MC-Supervisor</title>
+  <meta name="description" content="Full release notes for every version of MC-Supervisor — what changed, what improved, and what to expect next.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Fixed coordinate-grid background; drawn by script.js -->
+  <canvas id="bg-grid" aria-hidden="true"></canvas>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Top bar (3-zone) ============ -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.svg" alt="MC-Supervisor logo" width="26" height="26">
+        <span class="brand-name">MC-Supervisor</span>
+      </a>
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="workflow.html">Workflow</a>
+        <a href="features.html">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About & FAQ</a>
+        <a class="btn btn-primary nav-cta nav-cta-mobile" href="versions.html">Download</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary nav-cta" href="versions.html">Download</a>
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ Header ============ -->
+    <section class="v-hero">
+      <div class="container">
+        <h1>Release Logs</h1>
+        <p class="hero-sum">Every MC-Supervisor release in full — what shipped, what changed,
+        and what is coming next. Need an installer? Grab it from
+        <a href="versions.html">Versions &amp; Downloads</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============ Release entries ============ -->
+    <section class="v-section" id="logs">
+      <div class="container">
+
+        <!-- ---------- v1.0.1 ---------- -->
+        <article class="rel px-step" id="v1.0.1">
+          <header class="rel-head">
+            <h2><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.0.1</h2>
+            <span class="badge badge-latest">LATEST</span>
+            <span class="rel-date mono">12/15/2026</span>
+            <a class="btn btn-primary dl-btn rel-dl" data-download href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.1-setup.exe">
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download
+            </a>
+          </header>
+          <p class="rel-sum">A focused patch release: background Java scanning with a refreshable
+          Java Runtimes pane, exact-JDK checks when creating and launching servers, real Playit
+          tunnel hostnames in your Join Address, and a fix that stops deleted servers from
+          coming back as ghost cards.</p>
+
+          <h3>Changes in this release</h3>
+          <ul class="rel-list">
+            <li><strong>Java Runtimes pane</strong> — scans the machine for system Java on
+            startup, and a new <span class="mono">Refresh</span> button re-scans in the
+            background with a spinner instead of freezing the pane.</li>
+            <li><strong>Exact-JDK validation</strong> — Create Server and server launches now
+            validate against the exact Java major the chosen Minecraft version requires,
+            using workspace runtimes and scanned system Java; a newer major is never
+            substituted for an older requirement.</li>
+            <li><strong>Playit tunnel hostnames</strong> — the public tunnel hostname is
+            resolved through the Playit API, saved to <span class="mono">workspace.json</span>,
+            and shown in the Join Address badge; a real hostname supersedes any legacy raw-IP
+            address.</li>
+            <li><strong>Ghost-server fix</strong> — deleting a server forgets its remembered
+            folder, so a removed server can never be resurrected as an empty card on the next
+            launch.</li>
+            <li><strong>Manual Refresh</strong> — one spinner now covers targets, version list,
+            jar cache, and the Java scan; the build-list guard drops so the selected version's
+            builds reload.</li>
+            <li><strong>Path fix</strong> — the <span class="mono">updates</span> sidecar folder
+            resolves relative to the app's config directory, not wherever the process was
+            launched from.</li>
+            <li>Installer and app version bumped to <span class="mono">1.0.1</span>.</li>
+          </ul>
+        </article>
+
+        <!-- ---------- v1.0.0 ---------- -->
+        <article class="rel px-step" id="v1.0.0">
+          <header class="rel-head">
+            <h2><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.0.0</h2>
+            <span class="rel-date mono">12/13/2026</span>
+            <a class="btn btn-primary dl-btn rel-dl" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.0-setup.exe">
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download
+            </a>
+          </header>
+          <p class="rel-sum">The first public release of MC-Supervisor — a native Windows app
+          (Rust + egui) that runs PaperMC servers on your own hardware with lifecycle controls,
+          live console, backups, plugins, worlds, and a Playit.gg tunnel in one window.</p>
+
+          <h3>Highlights</h3>
+          <ul class="rel-list">
+            <li><strong>Projects hub</strong> with card focus and multi-server workspaces.</li>
+            <li><strong>Create Server flow</strong> — provisioning, server jar install, and a
+            version-selection wizard.</li>
+            <li><strong>Dashboard</strong> with start/stop/restart lifecycle controls and a
+            live console.</li>
+            <li><strong>Backups tab</strong> — world snapshots, restore, and two-step delete.</li>
+            <li><strong>Content tab</strong> for local plugin jars; <strong>Worlds and Files
+            tabs</strong> with world zips and config editing.</li>
+            <li><strong>Server Settings RAM slider</strong> with per-server heap persistence.</li>
+            <li><strong>Version switching</strong> with a local JAR cache and offline builds.</li>
+            <li><strong>Migration Assistant</strong> to import or link existing servers.</li>
+            <li><strong>Playit.gg tunnel</strong> integration with a copyable Join Address
+            badge and a Minecraft Authentication toggle.</li>
+            <li><strong>Free edition caps</strong> — one active local server, up to 20 players,
+            no account, no telemetry.</li>
+          </ul>
+        </article>
+
+        <p class="vtable-note mono">Windows 10/11 x64 • SHA-256 checksums are published on
+        <a href="versions.html">Versions &amp; Downloads</a> and the
+        <a href="index.html#download">home page</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container footer-line">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="20" height="20">
+      <span class="brand-name">MC-Supervisor</span>
+      <a class="footer-link" href="index.html#download-meta">SHA-256</a>
+      <a class="footer-link" href="versions.html">Versions</a>
+      <a class="footer-link" href="releases.html" aria-current="page">Release logs</a>
+      <a class="footer-link" href="privacy.html">Privacy</a>
+      <span class="footer-disclaimer">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
