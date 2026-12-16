@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MC-Supervisor — PaperMC server supervisor for Windows</title>
   <meta name="description" content="Native Rust/egui desktop app for Windows. Run PaperMC on your own hardware: lifecycle controls, live console, SHA-256 version cache, world backups, and a Playit.gg tunnel.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MC-Supervisor">
+  <meta property="og:title" content="MC-Supervisor — PaperMC server supervisor for Windows">
+  <meta property="og:description" content="Native Rust/egui desktop app for Windows. Run PaperMC on your own hardware: lifecycle controls, live console, SHA-256 version cache, world backups, and a Playit.gg tunnel.">
+  <meta property="og:url" content="https://mc-supervisor.pages.dev/">
+  <meta property="og:image" content="https://mc-supervisor.pages.dev/assets/logo.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta property="og:image:alt" content="MC-Supervisor logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://mc-supervisor.pages.dev/assets/logo.svg">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -59,7 +69,7 @@
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Download MC-Supervisor
           </a>
-          <a class="btn" href="versions.html">View all versions →</a>
+          <a class="btn" href="versions.html">View all versions <span class="arr" aria-hidden="true">→</span></a>
           <!-- Keep this metadata in sync with script.js. -->
           <div class="dl-meta" id="download-meta">
             <span class="mono">Windows 10/11 x64  •  <span data-installer-size>8.92 MB</span>  •  <span data-installer-version>v1.0.2</span></span>
@@ -71,6 +81,15 @@
             <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.2-setup.exe" data-mirror>Mirror: Cloudflare R2</a>
           </div>
         </div>
+
+        <!-- Quick-facts spec strip, attached under the download card -->
+        <ul class="quick-facts" aria-label="Quick facts">
+          <li>PaperMC Auto-Setup</li>
+          <li>Java 8–25 Managed</li>
+          <li>Playit.gg Tunnel</li>
+          <li>MIT Open Source</li>
+        </ul>
+
         <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
 
         <details class="smartnote">

@@ -74,12 +74,32 @@ const INSTALLER_SHA256 = "4df509ee100c20851ead2f75bb6d7dc3979d6e67b4c2c4a31aebad
   }
 
   if (copyShaBtn) {
+    const copyLabel = copyShaBtn.querySelector("span");
+    const copyDefault = copyLabel ? copyLabel.textContent : "";
+
     copyShaBtn.addEventListener("click", function () {
+      // Instant feedback on the button itself, before the clipboard resolves.
+      if (copyLabel) {
+        copyLabel.textContent = "Copied ✓";
+        copyShaBtn.classList.add("is-copied");
+        window.clearTimeout(copyShaBtn._revert);
+        copyShaBtn._revert = window.setTimeout(function () {
+          copyLabel.textContent = copyDefault;
+          copyShaBtn.classList.remove("is-copied");
+        }, 2200);
+      }
+
       copyText(INSTALLER_SHA256)
         .then(function () {
           showFeedback("SHA-256 copied to clipboard.");
         })
         .catch(function () {
+          // Clipboard blocked — revert the optimistic label and explain.
+          if (copyLabel) {
+            window.clearTimeout(copyShaBtn._revert);
+            copyLabel.textContent = copyDefault;
+            copyShaBtn.classList.remove("is-copied");
+          }
           showFeedback("Could not copy — select the hash manually.");
         });
     });
@@ -129,6 +149,54 @@ const INSTALLER_SHA256 = "4df509ee100c20851ead2f75bb6d7dc3979d6e67b4c2c4a31aebad
         );
         anim.onfinish = function () {
           clip.style.height = "0px"; // pin collapsed, then release the fill
+          anim.cancel();
+        };
+      }
+    });
+  });
+
+  /* ---------- Smooth <details> folds (Browser & SmartScreen notes) -----
+     The content (everything but the summary) is wrapped in a .note-clip
+     element whose height is animated on the Web Animations API — the same
+     proven fold as the release-row toggles. Without JS the native instant
+     toggle still works; reduced motion gets an instant toggle too. */
+  document.querySelectorAll("details.smartnote").forEach(function (details) {
+    const summary = details.querySelector("summary");
+    if (!summary) return;
+
+    const clip = document.createElement("div");
+    clip.className = "note-clip";
+    Array.prototype.slice.call(details.children).forEach(function (child) {
+      if (child.tagName !== "SUMMARY") clip.appendChild(child);
+    });
+    details.appendChild(clip);
+
+    summary.addEventListener("click", function (e) {
+      e.preventDefault(); // drive the toggle ourselves for a smooth fold
+      const opening = !details.open;
+      // NB: a closed <details>'s content keeps its natural rect in Chromium
+      // (skipped rendering), so only trust the measurement while open.
+      const from = details.open ? Math.round(clip.getBoundingClientRect().height) : 0;
+      clip.getAnimations().forEach(function (a) { a.cancel(); });
+
+      if (opening) {
+        details.open = true;
+        if (reduceMotion.matches) return;
+        const to = clip.scrollHeight; // natural content height
+        clip.style.height = ""; // underlying value = natural height
+        clip.animate(
+          [{ height: from + "px" }, { height: to + "px" }],
+          { duration: FOLD_MS, easing: FOLD_EASE }
+        );
+      } else {
+        if (reduceMotion.matches) { details.open = false; return; }
+        clip.style.height = ""; // underlying = natural until the fold lands
+        const anim = clip.animate(
+          [{ height: from + "px" }, { height: "0px" }],
+          { duration: FOLD_MS, easing: FOLD_EASE, fill: "forwards" }
+        );
+        anim.onfinish = function () {
+          details.open = false; // pin closed, then release the fill
           anim.cancel();
         };
       }
