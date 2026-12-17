@@ -37,7 +37,7 @@
         <a href="workflow.html">Workflow</a>
         <a href="features.html">Features</a>
         <a href="pricing.html">Pricing</a>
-        <a href="about.html">About & FAQ</a>
+        <a href="about.html">About &amp; FAQ</a>
         <a class="btn btn-primary nav-cta nav-cta-mobile" href="versions.html">Download</a>
       </nav>
 
@@ -54,57 +54,91 @@
 
   <main id="main">
 
-    <!-- ============ Hero + download bar ============ -->
+    <!-- ============ Hero + download bar + workflow promo ============ -->
     <section class="hero" id="download">
       <div class="container">
-        <h1>Host Minecraft servers locally.<br>Zero queues, full control.</h1>
-        <p class="hero-sum">MC-Supervisor is a native desktop app for Windows, written in Rust (egui).
-        It runs PaperMC on your own hardware — lifecycle controls, live console, version switching,
-        world backups, and a Playit.gg tunnel in one window.</p>
+        <div class="hero-grid">
+          <div class="hero-left">
+            <h1>Host Minecraft servers locally.<br>Zero queues, full control.</h1>
+            <p class="hero-sum">MC-Supervisor is a native desktop app for Windows, written in Rust (egui).
+            It runs PaperMC on your own hardware — lifecycle controls, live console, version switching,
+            world backups, and a Playit.gg tunnel in one window.</p>
 
-        <div class="dl-bar">
-          <!-- href is set from INSTALLER_URL in script.js; the value below is a no-JS fallback -->
-          <a class="btn btn-primary dl-btn" id="download-btn"
-             href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.0.2/MC-Supervisor-v1.0.2-setup.exe">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Download MC-Supervisor
-          </a>
-          <a class="btn" href="versions.html">View all versions <span class="arr" aria-hidden="true">→</span></a>
-          <!-- Keep this metadata in sync with script.js. -->
-          <div class="dl-meta" id="download-meta">
-            <span class="mono">Windows 10/11 x64  •  <span data-installer-size>8.92 MB</span>  •  <span data-installer-version>v1.0.2</span></span>
-            <span class="dl-hash mono">SHA-256: 4df509ee100c20851ead2f75bb6d7dc3979d6e67b4c2c4a31aebad4b7b233e1a</span>
-            <button class="btn-copy" id="copy-sha" type="button" aria-label="Copy SHA-256 hash">
-              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <span>Copy</span>
-            </button>
-            <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.2-setup.exe" data-mirror>Mirror: Cloudflare R2</a>
-          </div>
-        </div>
+            <div class="dl-bar">
+              <!-- href is set from INSTALLER_URL in script.js; the value below is a no-JS fallback -->
+              <a class="btn btn-primary dl-btn" id="download-btn"
+                 href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.0.2/MC-Supervisor-v1.0.2-setup.exe">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Download MC-Supervisor
+              </a>
+              <a class="btn" href="versions.html">View all versions <span class="arr" aria-hidden="true">→</span></a>
+              <!-- Keep this metadata in sync with script.js. -->
+              <div class="dl-meta" id="download-meta">
+                <span class="mono">Windows 10/11 x64  •  <span data-installer-size>8.92 MB</span>  •  <span data-installer-version>v1.0.2</span></span>
+                <span class="dl-hash mono">SHA-256: 4df509ee100c20851ead2f75bb6d7dc3979d6e67b4c2c4a31aebad4b7b233e1a</span>
+                <button class="btn-copy" id="copy-sha" type="button" aria-label="Copy SHA-256 hash">
+                  <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  <span>Copy</span>
+                </button>
+                <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.2-setup.exe" data-mirror>Mirror: Cloudflare R2</a>
+              </div>
+            </div>
 
-        <!-- Quick-facts spec strip, attached under the download card -->
-        <ul class="quick-facts" aria-label="Quick facts">
-          <li>PaperMC Auto-Setup</li>
-          <li>Java 8–25 Managed</li>
-          <li>Playit.gg Tunnel</li>
-          <li>MIT Open Source</li>
-        </ul>
+            <!-- Quick-facts spec strip, attached under the download card -->
+            <ul class="quick-facts" aria-label="Quick facts">
+              <li>PaperMC Auto-Setup</li>
+              <li>Java 8–25 Managed</li>
+              <li>Playit.gg Tunnel</li>
+              <li>MIT Open Source</li>
+            </ul>
 
-        <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+            <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
 
-        <details class="smartnote">
-          <summary>Browser &amp; SmartScreen download note</summary>
-          <p>This installer is new and unsigned, so Chrome and Edge may block the download with
-          <strong>“Suspicious download blocked”</strong> or warn that
-          <strong>“MC-Supervisor-v1.0.2-setup.exe isn’t commonly downloaded”</strong>.
-          To keep it, open your downloads list (<span class="mono">Ctrl+J</span>), open the file’s
-          <strong>⋯</strong> menu, and choose <strong>Keep</strong> / <strong>Keep anyway</strong>
-          (Chrome: <strong>Download dangerous file</strong>; the wording varies slightly by browser
-          version). If Windows SmartScreen then shows “Windows protected your PC”, click
-          <strong>More info → Run anyway</strong>. Verify the SHA-256 hash above and only run the
-          installer if it matches.</p>
-        </details>
+            <details class="smartnote">
+              <summary>Browser &amp; SmartScreen download note</summary>
+              <p>This installer is new and unsigned, so Chrome and Edge may block the download with
+              <strong>“Suspicious download blocked”</strong> or warn that
+              <strong>“MC-Supervisor-v1.0.2-setup.exe isn’t commonly downloaded”</strong>.
+              To keep it, open your downloads list (<span class="mono">Ctrl+J</span>), open the file’s
+              <strong>⋯</strong> menu, and choose <strong>Keep</strong> / <strong>Keep anyway</strong>
+              (Chrome: <strong>Download dangerous file</strong>; the wording varies slightly by browser
+              version). If Windows SmartScreen then shows “Windows protected your PC”, click
+              <strong>More info → Run anyway</strong>. Verify the SHA-256 hash above and only run the
+              installer if it matches.</p>
+            </details>
+          </div><!-- /.hero-left -->
 
+          <!-- ---------- Workflow progression: three steps, auto-advancing ---------- -->
+          <aside class="flow" id="promo-card" data-stage="1"
+                 aria-label="Workflow preview: how MC-Supervisor runs a server">
+            <article class="flow-step is-active">
+              <span class="flow-pill"><i class="flow-dot" aria-hidden="true"></i><span class="flow-label">STEP 01</span></span>
+              <h3>PaperMC &amp; Java Auto-Setup</h3>
+              <p>Detects and auto-matches Eclipse Temurin JDK 8, 17, 21, or 25 with PaperMC. Zero environment configuration.</p>
+              <div class="flow-tags"><span>PaperMC 1.21.4</span><span>Eclipse Temurin 21/25</span></div>
+            </article>
+
+            <span class="flow-link" aria-hidden="true"></span>
+
+            <article class="flow-step">
+              <span class="flow-pill"><i class="flow-dot" aria-hidden="true"></i><span class="flow-label">STEP 02</span></span>
+              <h3>Native Rust Control Engine</h3>
+              <p>Instant lifecycle controls, real-time console streaming, automatic backup snapshots, and zero-overhead performance monitoring.</p>
+              <div class="flow-tags"><span>20.0 TPS</span><span>Local Backups</span><span>Live Console</span></div>
+            </article>
+
+            <span class="flow-link" aria-hidden="true"></span>
+
+            <article class="flow-step">
+              <span class="flow-pill"><i class="flow-dot" aria-hidden="true"></i><span class="flow-label">STEP 03</span></span>
+              <h3>One-Click Playit.gg Tunnel</h3>
+              <p>Expose your server securely with a public playit.gg address. No router configuration or port forwarding required.</p>
+              <div class="flow-tags"><span>playit.exe</span><span>Public Join Address</span><span>Encrypted Tunnel</span></div>
+            </article>
+
+            <a class="flow-foot" href="workflow.html">See the step-by-step workflow <span class="arr" aria-hidden="true">→</span></a>
+          </aside>
+        </div><!-- /.hero-grid -->
       </div>
     </section>
   </main>

@@ -783,3 +783,85 @@ const INSTALLER_SHA256 = "4df509ee100c20851ead2f75bb6d7dc3979d6e67b4c2c4a31aebad
 
   start();
 })();
+
+/* ---------- Home hero workflow progression (index.html) ----------
+   Advances the CURRENT highlight through the three step cards every 2.6s:
+   active card, "STEP 0N · CURRENT" pill text, data-stage, and the
+   connector segments that fill top-down as the flow progresses. Pauses on
+   hover/focus/hidden tab; static under prefers-reduced-motion. Only
+   class toggles here — all motion lives in CSS transitions. */
+(function () {
+  var flow = document.getElementById("promo-card");
+  if (!flow) return;
+
+  var INTERVAL = 2600;
+  var steps = flow.querySelectorAll(".flow-step");
+  var links = flow.querySelectorAll(".flow-link");
+  var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var total = steps.length;
+  var index = 0;
+  var timer = 0;
+  var paused = false;
+
+  function paint(i) {
+    index = i;
+    flow.setAttribute("data-stage", String(i + 1));
+    for (var s = 0; s < total; s += 1) {
+      var on = s === i;
+      steps[s].classList.toggle("is-active", on);
+      var label = steps[s].querySelector(".flow-label");
+      if (label) label.textContent = "STEP 0" + (s + 1) + (on ? " \u00b7 CURRENT" : "");
+    }
+    // Connector segments fill top-down as the flow progresses past them.
+    for (var l = 0; l < links.length; l += 1) {
+      links[l].classList.toggle("is-filled", l < i);
+    }
+  }
+
+  function schedule(ms) {
+    window.clearTimeout(timer);
+    if (paused || reduceMQ.matches) return;
+    timer = window.setTimeout(tick, ms);
+  }
+
+  function tick() {
+    paint((index + 1) % total);
+    schedule(INTERVAL);
+  }
+
+  function pause() {
+    if (paused || reduceMQ.matches) return;
+    paused = true;
+    window.clearTimeout(timer);
+  }
+
+  function resume() {
+    if (!paused) return;
+    paused = false;
+    if (reduceMQ.matches) return;
+    schedule(INTERVAL);
+  }
+
+  function applyReduce() {
+    if (reduceMQ.matches) {
+      window.clearTimeout(timer);
+      paused = false;
+      paint(0); // static STEP 01
+    } else {
+      schedule(INTERVAL);
+    }
+  }
+
+  flow.addEventListener("mouseenter", pause);
+  flow.addEventListener("mouseleave", resume);
+  flow.addEventListener("focusin", pause);
+  flow.addEventListener("focusout", resume);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) pause();
+    else resume();
+  });
+  if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", applyReduce);
+
+  paint(0);
+  if (!reduceMQ.matches) schedule(INTERVAL);
+})();

@@ -864,6 +864,24 @@ body.home .hero {
 .about-point h3 { margin: 0 0 8px; font-size: 1.02rem; }
 .about-point p { margin: 0; color: var(--text-dim); font-size: 0.92rem; line-height: 1.55; }
 .about-point .mono { color: var(--emerald); }
+/* Planned-feature badge — marks a service the app doesn't ship yet
+   without dimming, greying, or otherwise "cancelling" the card. */
+.point-badge {
+  display: inline-block;
+  margin-left: 9px;
+  padding: 3px 9px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.08);
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
 @media (max-width: 720px) {
   .about-points { grid-template-columns: 1fr; }
 }
@@ -1119,4 +1137,219 @@ code, .dl-hash { padding: 2px 7px; }
 @media (max-width: 560px) {
   .rel { padding: 18px 16px; }
   .rel-dl { margin-left: 0; }
+}
+
+/* ==========================================================================
+   Home hero — 2-column grid + workflow-progression step cards (right)
+   Motion stays transform/opacity/color only; reduced-motion is static.
+   ========================================================================== */
+.hero-grid {
+  display: grid;
+  gap: clamp(28px, 4vw, 48px);
+}
+
+@media (min-width: 901px) {
+  .hero-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: center;
+  }
+  /* Narrower left column: shrink the headline so each sentence still
+     lands on one crisp line (base clamp is tuned for full-width hero). */
+  .hero h1 { font-size: clamp(1.35rem, 2.6vw, 2.35rem); }
+}
+
+/* ==========================================================================
+   Home hero right column — workflow progression
+   Three step cards; the CURRENT highlight advances 01 → 02 → 03 on a 2.6s
+   cadence and the connector segments fill as the flow progresses.
+   Motion is transform/opacity/color only; reduced-motion keeps a static
+   STEP 01 state (no JS cycle), and no-JS still renders the full card.
+   ========================================================================== */
+.flow {
+  --ease-promo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.flow-step {
+  position: relative;
+  padding: 17px 20px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #0d151a;
+  transition:
+    border-color 0.5s var(--ease-promo),
+    background-color 0.5s var(--ease-promo),
+    box-shadow 0.5s var(--ease-promo);
+}
+.flow-step.is-active {
+  border-color: var(--emerald);
+  background-color: #0e1a17;
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.12);
+}
+
+/* Step pill: neutral at rest, emerald + dot when this step is CURRENT */
+.flow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--text-faint);
+  transition:
+    color 0.5s var(--ease-promo),
+    border-color 0.5s var(--ease-promo),
+    background-color 0.5s var(--ease-promo);
+}
+.flow-dot {
+  display: none;
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+.flow-step.is-active .flow-pill {
+  color: var(--emerald);
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.1);
+}
+.flow-step.is-active .flow-dot {
+  display: inline-block;
+  animation: flow-pop 0.45s var(--ease-promo);
+}
+@keyframes flow-pop {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+
+.flow-step h3 {
+  margin: 13px 0 6px;
+  font-size: 1.06rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.flow-step p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.62;
+  color: var(--text-dim);
+}
+.flow-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+}
+.flow-tags span {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.02);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  transition: border-color 0.5s var(--ease-promo);
+}
+.flow-step.is-active .flow-tags span { border-color: rgba(16, 185, 129, 0.3); }
+
+/* Connector between cards — fills top-down as the flow progresses */
+.flow-link {
+  position: relative;
+  align-self: center;
+  width: 1px;
+  height: 30px;
+  flex: none;
+  background: var(--line);
+}
+.flow-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--emerald);
+  box-shadow: 0 0 7px rgba(16, 185, 129, 0.7);
+  transform: scaleY(0);
+  transform-origin: center top;
+  transition: transform 0.6s var(--ease-promo);
+}
+.flow-link.is-filled::before { transform: scaleY(1); }
+.flow-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--line-hover);
+  transition:
+    background-color 0.5s var(--ease-promo),
+    box-shadow 0.5s var(--ease-promo);
+}
+.flow-link.is-filled::after {
+  background: var(--emerald);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+}
+
+/* Card footer link */
+.flow-foot {
+  display: block;
+  margin-top: 16px;
+  text-align: right;
+  font-size: 0.84rem;
+  color: var(--text-dim);
+  transition: color 0.25s ease;
+}
+.flow-foot:hover { color: var(--emerald); text-decoration: none; }
+.flow-foot:hover .arr { transform: translateX(3px); }
+
+/* Staggered rise-in reveal (progression entrance) */
+@media (prefers-reduced-motion: no-preference) {
+  .flow-step,
+  .flow-foot {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: flow-in 0.7s var(--ease-promo) forwards;
+  }
+  .flow-step:nth-child(3) { animation-delay: 0.12s; }
+  .flow-step:nth-child(5) { animation-delay: 0.24s; }
+  .flow-foot { animation-delay: 0.36s; }
+}
+@keyframes flow-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Narrow desktop: keep the whole flow inside the 100vh home viewport */
+@media (min-width: 901px) and (max-width: 1150px) {
+  .flow-step { padding: 14px 16px 15px; }
+  .flow-step p { font-size: 0.82rem; }
+  .flow-link { height: 22px; }
+  .flow-foot { margin-top: 12px; }
+}
+
+/* Reduced motion: hold a static STEP 01 composition */
+@media (prefers-reduced-motion: reduce) {
+  .flow-step,
+  .flow-foot,
+  .flow-step.is-active .flow-dot {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+  .flow-link::before { transition: none; }
+}
+
+@media (max-width: 520px) {
+  .flow-step { padding: 15px 16px 16px; }
+  .flow-link { height: 24px; }
 }
