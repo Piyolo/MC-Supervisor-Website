@@ -62,18 +62,18 @@
         <div class="dl-bar">
           <!-- href is set from INSTALLER_URL in script.js; the value below is a no-JS fallback -->
           <a class="btn btn-primary dl-btn" id="download-btn" data-download
-             href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.0.2/MC-Supervisor-v1.0.2-setup.exe">
+             href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.0.3/MC-Supervisor-v1.0.3-setup.exe">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Download MC-Supervisor
           </a>
           <div class="dl-meta" id="download-meta">
-            <span class="mono">Windows 10/11 x64  •  <span data-installer-size>8.92 MB</span>  •  <span data-installer-version>v1.0.2</span></span>
-            <span class="dl-hash mono">SHA-256: 4df509ee100c20851ead2f75bb6d7dc3979d6e67b4c2c4a31aebad4b7b233e1a</span>
+            <span class="mono">Windows 10/11 x64  •  <span data-installer-size>8.93 MB</span>  •  <span data-installer-version>v1.0.3</span></span>
+            <span class="dl-hash mono">SHA-256: 6b5960dba380b5826322c41ac8d1b71d34f33d8e769010a99ff1dd999524ac72</span>
             <button class="btn-copy" id="copy-sha" type="button" aria-label="Copy SHA-256 hash">
               <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               <span>Copy</span>
             </button>
-            <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.2-setup.exe" data-mirror>Mirror: Cloudflare R2</a>
+            <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.3-setup.exe" data-mirror>Mirror: Cloudflare R2</a>
           </div>
         </div>
         <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
@@ -82,7 +82,7 @@
           <summary>Browser &amp; SmartScreen download note</summary>
           <p>This installer is new and unsigned, so Chrome and Edge may block the download with
           <strong>“Suspicious download blocked”</strong> or warn that
-          <strong>“MC-Supervisor-v1.0.2-setup.exe isn’t commonly downloaded”</strong>.
+          <strong>“MC-Supervisor-v1.0.3-setup.exe isn’t commonly downloaded”</strong>.
           To keep it, open your downloads list (<span class="mono">Ctrl+J</span>), open the file’s
           <strong>⋯</strong> menu, and choose <strong>Keep</strong> / <strong>Keep anyway</strong>
           (Chrome: <strong>Download dangerous file</strong>; the wording varies slightly by browser
@@ -112,16 +112,65 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="vtable-ver"><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.0.2 <span class="badge badge-latest">LATEST</span></span></td>
+                <td><span class="vtable-ver"><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.0.3 <span class="badge badge-latest">LATEST</span></span></td>
+                <td class="vtable-date">12/17/2026</td>
+                <td class="vtable-size">8.93 MB</td>
+                <td class="vtable-arch">x64</td>
+                <td class="vtable-dl">
+                  <a class="btn btn-primary dl-btn" data-download href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.0.3/MC-Supervisor-v1.0.3-setup.exe">
+                    <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Download
+                  </a>
+                  <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.3-setup.exe" data-mirror>R2 mirror</a>
+                </td>
+                <td class="vtable-toggle">
+                  <button type="button" class="vrow-btn" aria-expanded="true" aria-controls="notes-103" aria-label="Show release notes for v1.0.3">
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </td>
+              </tr>
+              <tr class="vrow-detail" id="notes-103">
+                <td colspan="6">
+                  <div class="vrow-fold"><div class="vrow-fold-clip"><div class="vrow-fold-pad">
+                  <p>UI consolidation and navigation fixes: one unified Java runtimes
+                  list with a single Scan System button, a sidebar guard that stops
+                  re-clicking an active tab from re-scanning, aligned server icon
+                  picker controls, and an explicit Always Active badge in App
+                  Settings.</p>
+                  <ul class="vrow-notes">
+                    <li>Consolidated the duplicate <strong>Detected on this
+                    computer</strong> and <strong>Managed Runtimes</strong> sections
+                    into a single runtime list (J8, J17, J21, J25) with one
+                    <strong>Scan System</strong> button and inline
+                    <strong>Installed on system</strong> badges for system JDKs.</li>
+                    <li>Fixed re-clicking an already-active sidebar item (such as
+                    Java Runtimes) re-triggering automatic scanning; added a no-op
+                    guard across Workspace Hub and Server Control tabs.</li>
+                    <li>Unified the custom icon preview and <strong>Custom…</strong>
+                    button to 44 × 44 px to match preset tiles, restricted the
+                    active teal border to the selected icon only, and added ellipsis
+                    truncation for long filenames.</li>
+                    <li>Replaced the non-interactive switch graphic on <strong>Keep
+                    Servers Running When Returning to Projects Hub</strong> with an
+                    explicit read-only <strong>Always Active</strong> status
+                    badge.</li>
+                    <li>Verification: passed all 404 unit tests, 9 worker
+                    integration tests, and 1 card-width test.</li>
+                    <li>Added the v1.0.3 installer download link
+                    (<span class="mono">8.93 MB</span>) and SHA-256 checksum
+                    (<span class="mono">6b5960dba380b5826322c41ac8d1b71d34f33d8e769010a99ff1dd999524ac72</span>).</li>
+                  </ul>
+                  <a class="rel-link" href="releases.html#v1.0.3">View release logs →</a>
+                  </div></div></div>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="vtable-ver"><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.0.2 <span class="badge">Superseded by v1.0.3</span></span></td>
                 <td class="vtable-date">12/15/2026</td>
                 <td class="vtable-size">8.92 MB</td>
                 <td class="vtable-arch">x64</td>
                 <td class="vtable-dl">
-                  <a class="btn btn-primary dl-btn" data-download href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.0.2/MC-Supervisor-v1.0.2-setup.exe">
-                    <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Download
-                  </a>
-                  <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.2-setup.exe" data-mirror>R2 mirror</a>
+                  <span class="vtable-off">Use v1.0.3</span>
                 </td>
                 <td class="vtable-toggle">
                   <button type="button" class="vrow-btn" aria-expanded="true" aria-controls="notes-102" aria-label="Show release notes for v1.0.2">

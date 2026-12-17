@@ -66,17 +66,56 @@
     <section class="v-section" id="logs">
       <div class="container">
 
+        <!-- ---------- v1.0.3 ---------- -->
+        <article class="rel px-step" id="v1.0.3">
+          <header class="rel-head">
+            <h2><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.0.3</h2>
+            <span class="badge badge-latest">LATEST</span>
+            <span class="rel-date mono">12/17/2026</span>
+            <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.3-setup.exe" data-mirror>Mirror: Cloudflare R2</a>
+            <a class="btn btn-primary dl-btn rel-dl" data-download href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.0.3/MC-Supervisor-v1.0.3-setup.exe">
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download
+            </a>
+          </header>
+          <p class="rel-sum">UI consolidation and navigation fixes: a single unified Java
+          runtimes list with one Scan System button, a sidebar guard that stops
+          re-clicking an active tab from re-scanning, aligned server icon picker
+          controls, and an explicit Always Active badge in App Settings.</p>
+
+          <h3>Changes in this release</h3>
+          <ul class="rel-list">
+            <li><strong>Unified Java Runtimes view</strong> — consolidated the duplicate
+            <strong>Detected on this computer</strong> and <strong>Managed Runtimes</strong>
+            sections into a single runtime list (J8, J17, J21, J25) with one
+            <strong>Scan System</strong> button and inline <strong>Installed on
+            system</strong> badges for system JDKs.</li>
+            <li><strong>Sidebar navigation guard</strong> — re-clicking an already-active
+            sidebar item (such as Java Runtimes) no longer re-triggers automatic
+            scanning; a no-op guard now covers Workspace Hub and Server Control tabs.</li>
+            <li><strong>Server icon picker alignment</strong> — unified the custom icon
+            preview and <strong>Custom…</strong> button to 44 × 44 px to match preset
+            tiles, restricted the active teal border to the selected icon only, and
+            added ellipsis truncation for long filenames.</li>
+            <li><strong>App Settings behavior badge</strong> — replaced the
+            non-interactive switch graphic on <strong>Keep Servers Running When
+            Returning to Projects Hub</strong> with an explicit read-only
+            <strong>Always Active</strong> status badge.</li>
+            <li><strong>Verification</strong> — passed all 404 unit tests, 9 worker
+            integration tests, and 1 card-width test.</li>
+            <li>Installer and app version bumped to <span class="mono">1.0.3</span>
+            (<span class="mono">8.93 MB</span>; SHA-256
+            <span class="mono">6b5960dba380b5826322c41ac8d1b71d34f33d8e769010a99ff1dd999524ac72</span>).</li>
+          </ul>
+        </article>
+
         <!-- ---------- v1.0.2 ---------- -->
         <article class="rel px-step" id="v1.0.2">
           <header class="rel-head">
             <h2><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.0.2</h2>
-            <span class="badge badge-latest">LATEST</span>
+            <span class="badge">Superseded by v1.0.3</span>
             <span class="rel-date mono">12/15/2026</span>
-            <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.2-setup.exe" data-mirror>Mirror: Cloudflare R2</a>
-            <a class="btn btn-primary dl-btn rel-dl" data-download href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.0.2/MC-Supervisor-v1.0.2-setup.exe">
-              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Download
-            </a>
+            <span class="vtable-off rel-off">Use v1.0.3</span>
           </header>
           <p class="rel-sum">Bug fixes and UX upgrades: deleted servers stay deleted across
           restarts, Java validation and runtime scanning share one Java 8–25 rule set, and the

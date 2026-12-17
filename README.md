@@ -24,19 +24,19 @@ page loads instantly and works offline.
 
 1. In the [Cloudflare dashboard](https://dash.cloudflare.com), open **R2 → Create bucket**
    (e.g. `mc-supervisor-releases`).
-2. Upload `MC-Supervisor-v1.0.2-setup.exe` to the bucket.
+2. Upload `MC-Supervisor-v1.0.3-setup.exe` to the bucket.
 3. Enable public access for the bucket (R2 → Settings → **Public Development URL**,
    or a custom domain) and copy the object's public URL, e.g.
-   `https://pub-<hash>.r2.dev/MC-Supervisor-v1.0.2-setup.exe`.
+   `https://pub-<hash>.r2.dev/MC-Supervisor-v1.0.3-setup.exe`.
 4. Also compute the real checksum and keep it handy:
-   `certutil -hashfile MC-Supervisor-v1.0.2-setup.exe SHA256`
+   `certutil -hashfile MC-Supervisor-v1.0.3-setup.exe SHA256`
 
 ### 2. Paste the R2 public URL into `website/script.js`
 
 Open `website/script.js` and replace the placeholder in `INSTALLER_URL` at the top:
 
 ```js
-const INSTALLER_URL = "https://pub-<hash>.r2.dev/MC-Supervisor-v1.0.2-setup.exe";
+const INSTALLER_URL = "https://pub-<hash>.r2.dev/MC-Supervisor-v1.0.3-setup.exe";
 ```
 
 Also replace the placeholder hash shown on the page (in `index.html`, search for
