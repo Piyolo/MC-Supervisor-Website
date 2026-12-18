@@ -8,7 +8,7 @@ Static landing page for **MC-Supervisor**, ready to deploy to **Cloudflare Pages
 ```
 website/
 ├── index.html      # Landing page (hero, preview, features, comparison, editions, FAQ)
-├── styles.css      # Design system (dark technical theme, responsive)
+├── styles.css      # Design system (dark-oak library theme, responsive)
 ├── script.js       # INSTALLER_URL constant + shared UI behavior
 ├── assets/
 │   └── logo.svg    # Brand mark

@@ -1,38 +1,38 @@
 /* ==========================================================================
    MC-Supervisor — website styles
-   Flat engineering-tool layout with a Minecraft-inspired skin: deepslate
-   tones, pixel-stepped geometry, hairline rules, minimal shadows.
+   Black dark-mode library skin over the flat engineering-tool layout:
+   near-black neutral surfaces, cool white text, lapis-blue as the single
+   accent (actions and latest-state highlights), pixel-stepped geometry,
+   hairline rules, minimal shadows.
    Zero dependencies. Mobile-first.
    ========================================================================== */
 
 :root {
-  /* Minecraft-inspired palette */
-  --bg-void: #070A0E;         /* Bedrock / obsidian base */
-  --bg-surface: #0E141C;      /* Deepslate panel */
-  --bg-elevated: #141C26;     /* Polished blackstone card */
-  --border-subtle: #1F2A38;
-  --border-highlight: #2E3F54;
-  --accent-emerald: #10B981;  /* Emerald / XP primary */
-  --accent-diamond: #38BDF8;  /* Diamond secondary */
-  --accent-gold: #F59E0B;     /* Gold / blaze accent */
-  --vignette-core: #0A0E13;
-  --vignette-edge: #06090D;
+  /* Black palette — neutral cool grays, lapis the only accent */
+  --bg-void: #08090B;         /* near-black base */
+  --bg-surface: #0E1013;      /* panel */
+  --bg-elevated: #131519;     /* lifted shelf card */
+  --border-subtle: #212429;   /* hairline */
+  --border-highlight: #33373F;
+  --accent-lapis: #3A5DC9;    /* lapis — primary actions */
+  --accent-ice: #82A4FF;      /* light lapis — latest / highlights */
 
   --canvas: var(--bg-void);
   --surface: var(--bg-surface);
   --panel: var(--bg-elevated);
-  --card: #0D1117;
+  --card: #0B0D10;
   --line: var(--border-subtle);
   --line-hover: var(--border-highlight);
 
-  --emerald: var(--accent-emerald);
-  --emerald-hover: #059669;
-  --cyan: var(--accent-diamond);
-  --amber: var(--accent-gold);
+  --lapis: var(--accent-lapis);
+  --lapis-hover: #2F4FB8;
+  --lapis-bright: var(--accent-ice);
+  --ice: var(--accent-ice);
+  --ice-bright: #AEC5FF;
 
-  --text: #E6EDF6;
-  --text-dim: #9AA7B8;
-  --text-faint: #64748B;
+  --text: #EEF2F7;            /* crisp white */
+  --text-dim: #99A2AE;        /* muted cool gray */
+  --text-faint: #6B7480;
 
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", Consolas, "SF Mono", "Cascadia Mono", monospace;
@@ -45,13 +45,39 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  /* Reserve the scrollbar gutter on every page so the layout never shifts
+     sideways when the scrollbar appears or disappears between pages. */
+  overflow-y: scroll;
+}
+
+/* Firefox — thin, theme-colored scrollbar. Kept inside @supports so
+   Chrome/Safari, which use the ::-webkit-scrollbar rules below, never
+   mix the two mechanisms. */
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-hover) var(--bg-void);
+  }
+}
+
+/* Chrome / Edge / Safari — custom dark scrollbar for the page and for
+   any scrollable inner box (code blocks, version rows). */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--bg-void); }
+::-webkit-scrollbar-thumb {
+  background: var(--line-hover);
+  border: 3px solid var(--bg-void);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover { background: #4A5260; }
+::-webkit-scrollbar-corner { background: var(--bg-void); }
 
 body {
   margin: 0;
   background-color: var(--bg-void);
-  background-image: radial-gradient(ellipse 130% 95% at 50% 38%, var(--vignette-core) 0%, var(--vignette-edge) 100%);
-  background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -61,18 +87,29 @@ body {
 
 img { max-width: 100%; height: auto; display: block; }
 
-/* ---------- Coordinate-grid background ---------- */
-#bg-grid {
+/* ---------- Static book backdrop ----------
+   One fixed, CSS-only layer: a black page, a faint ruled-line pattern
+   and a fine paper grain (both ~2–4% opacity), a gentle deepening toward
+   the foot of the page, and a soft dark vignette around the viewport edges.
+   Fixed positioning means it never repaints during scroll, and there is no
+   JS behind it — identical on every page, zero runtime cost. */
+body::before {
+  content: "";
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
-  display: block;
+  background-color: var(--bg-void);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='0.04'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 30px),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.30) 100%);
+  background-repeat: repeat, repeat, no-repeat;
+  background-size: 160px 160px, auto, cover;
+  box-shadow: inset 0 0 200px 48px rgba(0, 0, 0, 0.42);
 }
 
-/* Keep page content above the background layer. */
+/* Keep page content above the backdrop layer. */
 main,
 .footer {
   position: relative;
@@ -86,14 +123,14 @@ h3 { font-size: 1.06rem; font-weight: 700; }
 p  { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
 
-a { color: var(--cyan); text-decoration: none; }
+a { color: var(--lapis-bright); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 .mono { font-family: var(--font-mono); font-size: 0.92em; }
 .dim { color: var(--text-dim); }
 
 :focus-visible {
-  outline: 2px solid var(--emerald);
+  outline: 2px solid var(--lapis-bright);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -102,8 +139,8 @@ a:hover { text-decoration: underline; }
   position: absolute;
   left: -999px;
   top: 0;
-  background: var(--emerald);
-  color: #04120C;
+  background: var(--lapis);
+  color: #F5F7FA;
   padding: 8px 16px;
   z-index: 100;
   font-weight: 600;
@@ -115,6 +152,19 @@ a:hover { text-decoration: underline; }
 .container {
   width: min(1320px, 100% - clamp(2rem, 5vw, 5rem));
   margin-inline: auto;
+  position: relative;
+}
+/* Faint margin crease — the gutter shadow of an open ledger, just outside
+   the content's left edge. */
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -14px;
+  width: 14px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.22));
+  pointer-events: none;
 }
 
 /* ---------- Buttons ---------- */
@@ -136,16 +186,16 @@ a:hover { text-decoration: underline; }
 .btn:hover { text-decoration: none; }
 
 .btn-primary {
-  background: var(--emerald);
-  color: #04120C;
+  background: var(--lapis);
+  color: #F5F7FA;
   border-radius: 6px;
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.24), inset 0 -3px 0 #065F46, 0 4px 14px rgba(16, 185, 129, 0.22);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.20), inset 0 -3px 0 #2A45A6, 0 4px 14px rgba(58, 93, 201, 0.28);
   /* Transition list lives on .btn (defined further down, wins the tie). */
 }
-.btn-primary:hover { background: var(--emerald-hover); }
+.btn-primary:hover { background: var(--lapis-hover); }
 .btn-primary:active {
   transform: translateY(1px);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 #065F46;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 #2A45A6;
 }
 
 .icon { width: 18px; height: 18px; flex: none; }
@@ -166,19 +216,19 @@ a:hover { text-decoration: underline; }
   cursor: pointer;
   transition: color 0.15s, border-color 0.15s, background-color 0.15s;
 }
-.btn-copy:hover { color: var(--emerald); border-color: var(--line-hover); }
+.btn-copy:hover { color: var(--lapis-bright); border-color: var(--line-hover); }
 .btn-copy.is-copied {
-  color: var(--emerald);
-  border-color: rgba(16, 185, 129, 0.5);
-  background: rgba(16, 185, 129, 0.08);
+  color: var(--lapis-bright);
+  border-color: rgba(130, 164, 255, 0.5);
+  background: rgba(130, 164, 255, 0.08);
 }
 
-/* ---------- Micro-transitions ---------- */
-a { transition: color 0.18s ease; }
+/* ---------- Micro-transitions (fast: 120–150ms) ---------- */
+a { transition: color 0.15s ease; }
 .btn {
-  transition: color 0.18s ease, border-color 0.18s ease,
-              background-color 0.18s ease, box-shadow 0.18s ease,
-              transform 0.1s ease;
+  transition: color 0.15s ease, border-color 0.15s ease,
+              background-color 0.15s ease, box-shadow 0.15s ease,
+              transform 0.12s ease;
 }
 .btn:not(.btn-primary):hover {
   color: var(--text);
@@ -186,7 +236,7 @@ a { transition: color 0.18s ease; }
 }
 .arr {
   display: inline-block;
-  transition: transform 0.18s ease;
+  transition: transform 0.15s ease;
 }
 .btn:hover .arr { transform: translateX(3px); }
 
@@ -195,7 +245,7 @@ a { transition: color 0.18s ease; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(7, 10, 14, 0.92);
+  background: rgba(8, 9, 11, 0.93);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
@@ -223,14 +273,43 @@ a { transition: color 0.18s ease; }
 .brand-logo { width: 26px; height: 26px; border-radius: 6px; }
 .ver-tag { color: var(--text-faint); font-size: 0.72rem; }
 
-.nav-menu { display: flex; align-items: center; gap: 22px; justify-self: center; }
+.nav-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  justify-self: center;
+}
 .nav-menu a {
   color: var(--text-dim);
   font-size: 0.9rem;
   font-weight: 550;
 }
 .nav-menu a:hover { color: var(--text); text-decoration: none; }
-.nav-menu a.active { color: var(--text); box-shadow: inset 0 -2px 0 var(--emerald); }
+.nav-menu a.active { color: var(--text); box-shadow: inset 0 -2px 0 var(--ice); }
+
+/* Sliding active indicator — script.js positions this line under the
+   active label and, on internal navigations, slides it from the previous
+   page's label to the current one. Without JS the box-shadow underline
+   above stays as the static fallback. Hidden with the dropdown nav. */
+.nav-ind {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: 0;
+  background: var(--ice);
+  pointer-events: none;
+  opacity: 1;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease;
+}
+.nav-ind.is-hidden { opacity: 0; transition: none; }
+.nav-ind.no-anim { transition: none; }
+html.has-nav-ind .nav-menu a.active { box-shadow: none; }
 
 .nav-actions {
   display: flex;
@@ -240,11 +319,11 @@ a { transition: color 0.18s ease; }
 }
 
 .nav-cta {
-  color: #04120C;
+  color: #F5F7FA;
   padding: 7px 16px;
   font-size: 0.86rem;
 }
-.nav-cta:hover { color: #04120C; box-shadow: none; }
+.nav-cta:hover { color: #F5F7FA; box-shadow: none; }
 .nav-cta-mobile { display: none; }
 
 .nav-toggle {
@@ -263,7 +342,7 @@ a { transition: color 0.18s ease; }
   height: 2px;
   background: var(--text);
   border-radius: 1px;
-  transition: transform 0.2s, opacity 0.2s;
+  transition: transform 0.15s, opacity 0.15s;
 }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) { opacity: 0; }
@@ -279,6 +358,24 @@ a { transition: color 0.18s ease; }
 .section {
   padding: 72px 0;
   border-top: 1px solid var(--line);
+}
+
+/* Shelf rule under section headings — a hairline "shelf" with a small
+   lapis book-spine tick at the head of the line. */
+.section > .container > h2,
+.v-section > .container > h2 {
+  position: relative;
+  padding-bottom: 13px;
+}
+.section > .container > h2::after,
+.v-section > .container > h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ice) 0 26px, var(--line) 26px);
 }
 
 .hero { padding: 64px 0 40px; }
@@ -362,7 +459,7 @@ body.home .hero {
   width: 5px;
   height: 5px;
   flex: none;
-  background: var(--emerald);
+  background: var(--ice);
 }
 
 .dl-meta {
@@ -383,7 +480,7 @@ body.home .hero {
   font-family: var(--font-mono);
   font-size: 0.76rem;
 }
-.dl-mirror:hover { color: var(--emerald); text-decoration: none; }
+.dl-mirror:hover { color: var(--lapis-bright); text-decoration: none; }
 .vtable-dl .dl-mirror { display: block; margin-top: 4px; }
 .vtable-off {
   color: var(--text-faint);
@@ -394,7 +491,7 @@ body.home .hero {
 
 .copy-feedback {
   min-height: 1.2em;
-  color: var(--emerald);
+  color: var(--lapis-bright);
   font-size: 0.8rem;
   margin: 6px 0 0;
 }
@@ -411,7 +508,7 @@ body.home .hero {
   text-decoration: underline;
   text-underline-offset: 3px;
   width: fit-content;
-  transition: color 0.18s ease;
+  transition: color 0.15s ease;
 }
 .smartnote summary:hover { color: var(--text); }
 .smartnote p { margin: 8px 0 0; }
@@ -480,7 +577,7 @@ body.home .hero {
 }
 .cache-arrow { color: var(--text-faint); }
 .cache-badge {
-  color: var(--amber);
+  color: var(--ice);
   font-size: 0.72rem;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -558,7 +655,7 @@ body.home .hero {
 .ed-free h3 { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; }
 .ed-free h3 svg.px-ico { margin-right: 0; }
 .ed-free h3 .ed-price { margin-left: 2px; }
-.ed-price { color: var(--emerald); font-size: 0.95em; }
+.ed-price { color: var(--ice); font-size: 0.95em; }
 
 .ed-list {
   list-style: none;
@@ -647,7 +744,7 @@ body.home .hero {
   font-family: var(--font-mono);
   font-size: 0.76rem;
 }
-.footer-link:hover { color: var(--emerald); text-decoration: none; }
+.footer-link:hover { color: var(--lapis-bright); text-decoration: none; }
 .footer-disclaimer {
   color: var(--text-faint);
   font-size: 0.76rem;
@@ -701,7 +798,8 @@ body.home .hero {
     padding: 11px 14px;
     border-bottom: none;
   }
-  .nav-menu a.active { box-shadow: none; color: var(--emerald); }
+  .nav-menu a.active { box-shadow: none; color: var(--ice); }
+  .nav-ind { display: none; }
 }
 
 @media (max-width: 520px) {
@@ -758,8 +856,12 @@ body.home .hero {
   white-space: nowrap;
 }
 .badge-latest {
-  color: var(--emerald);
-  border-color: rgba(16, 185, 129, 0.45);
+  /* Bookmark-tab notch: the latest release hangs from the shelf.
+     (Background/border are set after the tooltip-box base further down,
+     which would otherwise win the cascade for .badge elements.) */
+  color: #0A1020;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 4px), 0 100%);
+  padding-bottom: 6px;
 }
 
 /* Releases table */
@@ -809,6 +911,8 @@ body.home .hero {
   white-space: nowrap;
 }
 .vtable-dl { white-space: nowrap; }
+/* Latest release row — faint cool lift so it reads first on the shelf. */
+.vtable tbody tr:first-child > td { background: rgba(130, 164, 255, 0.045); }
 .vtable-dl .btn {
   padding: 6px 14px;
   font-size: 0.82rem;
@@ -820,7 +924,7 @@ body.home .hero {
   color: var(--text-faint);
 }
 .vtable-note a { color: var(--text-dim); }
-.vtable-note a:hover { color: var(--emerald); }
+.vtable-note a:hover { color: var(--lapis-bright); }
 
 /* Versions page responsive */
 @media (max-width: 560px) {
@@ -862,18 +966,19 @@ body.home .hero {
   padding: 18px 20px;
 }
 .about-point h3 { margin: 0 0 8px; font-size: 1.02rem; }
+.about-point h3 svg.px-ico-sm { margin-right: 8px; }
 .about-point p { margin: 0; color: var(--text-dim); font-size: 0.92rem; line-height: 1.55; }
-.about-point .mono { color: var(--emerald); }
+.about-point .mono { color: var(--ice); }
 /* Planned-feature badge — marks a service the app doesn't ship yet
    without dimming, greying, or otherwise "cancelling" the card. */
 .point-badge {
   display: inline-block;
   margin-left: 9px;
   padding: 3px 9px;
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  border: 1px solid rgba(130, 164, 255, 0.35);
   border-radius: 999px;
-  background: rgba(245, 158, 11, 0.08);
-  color: var(--amber);
+  background: rgba(130, 164, 255, 0.08);
+  color: var(--ice);
   font-family: var(--font-mono);
   font-size: 0.6rem;
   font-weight: 500;
@@ -963,7 +1068,7 @@ svg.px-ico-sm {
   width: 32px;
   height: 32px;
   border: 1px solid var(--line);
-  background: #0A0E13;
+  background: #0D0F12;
   margin-bottom: 13px;
 }
 .px-slot svg { width: 18px; height: 18px; display: block; }
@@ -971,25 +1076,32 @@ svg.px-ico-sm {
 
 /* ---------- Minecraft GUI treatment: tiers, tooltip chips, block sheen ---------- */
 
-/* Sharp card corners + tier accent strips (Free/Active = emerald, Plus = diamond, Pro = gold) */
-.dl-bar { border-radius: 6px; border-top: 2px solid var(--accent-emerald); }
-.ed-free { border-radius: 6px; border-top: 2px solid var(--accent-emerald); }
+/* Sharp card corners + tier accent strips (lapis + ice-blue accents) */
+.dl-bar { border-radius: 6px; border-top: 2px solid var(--accent-lapis); }
+.ed-free { border-radius: 6px; border-top: 2px solid var(--accent-lapis); }
 .ed-future { border-radius: 6px; overflow: hidden; }
-.ed-future .ed-row:first-child { box-shadow: inset 0 2px 0 var(--accent-diamond); }
-.ed-future .ed-row:last-child { border-top: 2px solid var(--accent-gold); }
+.ed-future .ed-row:first-child { box-shadow: inset 0 2px 0 var(--accent-lapis); }
+.ed-future .ed-row:last-child { border-top: 2px solid var(--accent-ice); }
 
 /* Minecraft tooltip-style boxes for inline code and mono badges */
 code,
 .badge,
 .cache-chip,
 .dl-hash {
-  background: #090D12;
-  border: 1px solid #263445;
+  background: #0E1013;
+  border: 1px solid #2A2E36;
   border-radius: 4px;
-  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(130, 164, 255, 0.10);
 }
 code, .dl-hash { padding: 2px 7px; }
-.badge-latest { border-color: rgba(16, 185, 129, 0.45); }
+
+/* LATEST — bookmark tab (must follow the tooltip-box base above so
+   the ice-blue fill and border win the cascade). */
+.badge-latest {
+  background: var(--ice);
+  border-color: var(--ice);
+  box-shadow: none;
+}
 
 /* Deepslate micro-texture: faint pixel-grid sheen on crafted-block panels */
 .dl-bar {
@@ -1029,8 +1141,8 @@ code, .dl-hash { padding: 2px 7px; }
   transition: color 0.15s, border-color 0.15s;
 }
 .vrow-btn:hover { color: var(--text); border-color: var(--line-hover); }
-.vrow-btn:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
-.vrow-btn svg { transition: transform 0.18s ease; }
+.vrow-btn:focus-visible { outline: 2px solid var(--lapis-bright); outline-offset: 2px; }
+.vrow-btn svg { transition: transform 0.15s ease; }
 .vrow-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
 
 /* Expandable description strip under its row — smooth height fold.
@@ -1067,7 +1179,7 @@ code, .dl-hash { padding: 2px 7px; }
 }
 .vrow-notes li + li { margin-top: 5px; }
 .rel-link {
-  color: var(--emerald);
+  color: var(--lapis-bright);
   font-size: 0.85rem;
   font-weight: 650;
   text-decoration: none;
@@ -1077,6 +1189,12 @@ code, .dl-hash { padding: 2px 7px; }
 
 /* Release-log entries (releases.html) */
 .rel { padding: 24px 26px; margin-bottom: 22px; }
+/* The latest release reads as the highlighted volume on the shelf:
+   ice-blue lift + hairline frame; older ones stay neutral. */
+.rel:has(.badge-latest) {
+  background: rgba(130, 164, 255, 0.10);
+  --px-fill: #0C0F14;
+}
 .rel-head {
   display: flex;
   align-items: center;
@@ -1129,10 +1247,10 @@ code, .dl-hash { padding: 2px 7px; }
   top: 0.55em;
   width: 6px;
   height: 6px;
-  background: var(--emerald);
+  background: var(--ice);
 }
 .rel-list strong { color: var(--text); font-weight: 600; }
-.rel-list .mono { color: var(--emerald); }
+.rel-list .mono { color: var(--ice); }
 
 @media (max-width: 560px) {
   .rel { padding: 18px 16px; }
@@ -1179,19 +1297,19 @@ code, .dl-hash { padding: 2px 7px; }
   padding: 17px 20px 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #0d151a;
+  background: #101216;
   transition:
-    border-color 0.5s var(--ease-promo),
-    background-color 0.5s var(--ease-promo),
-    box-shadow 0.5s var(--ease-promo);
+    border-color 0.15s var(--ease-promo),
+    background-color 0.15s var(--ease-promo),
+    box-shadow 0.15s var(--ease-promo);
 }
 .flow-step.is-active {
-  border-color: var(--emerald);
-  background-color: #0e1a17;
-  box-shadow: 0 0 22px rgba(16, 185, 129, 0.12);
+  border-color: var(--ice);
+  background-color: #14171D;
+  box-shadow: 0 0 22px rgba(130, 164, 255, 0.10);
 }
 
-/* Step pill: neutral at rest, emerald + dot when this step is CURRENT */
+/* Step pill: neutral at rest, ice-blue + dot when this step is CURRENT */
 .flow-pill {
   display: inline-flex;
   align-items: center;
@@ -1205,9 +1323,9 @@ code, .dl-hash { padding: 2px 7px; }
   letter-spacing: 0.12em;
   color: var(--text-faint);
   transition:
-    color 0.5s var(--ease-promo),
-    border-color 0.5s var(--ease-promo),
-    background-color 0.5s var(--ease-promo);
+    color 0.15s var(--ease-promo),
+    border-color 0.15s var(--ease-promo),
+    background-color 0.15s var(--ease-promo);
 }
 .flow-dot {
   display: none;
@@ -1218,13 +1336,13 @@ code, .dl-hash { padding: 2px 7px; }
   background: currentColor;
 }
 .flow-step.is-active .flow-pill {
-  color: var(--emerald);
-  border-color: rgba(16, 185, 129, 0.4);
-  background: rgba(16, 185, 129, 0.1);
+  color: var(--ice-bright);
+  border-color: rgba(130, 164, 255, 0.4);
+  background: rgba(130, 164, 255, 0.1);
 }
 .flow-step.is-active .flow-dot {
   display: inline-block;
-  animation: flow-pop 0.45s var(--ease-promo);
+  animation: flow-pop 0.15s var(--ease-promo);
 }
 @keyframes flow-pop {
   from { transform: scale(0); }
@@ -1258,9 +1376,9 @@ code, .dl-hash { padding: 2px 7px; }
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--text-dim);
-  transition: border-color 0.5s var(--ease-promo);
+  transition: border-color 0.15s var(--ease-promo);
 }
-.flow-step.is-active .flow-tags span { border-color: rgba(16, 185, 129, 0.3); }
+.flow-step.is-active .flow-tags span { border-color: rgba(130, 164, 255, 0.3); }
 
 /* Connector between cards — fills top-down as the flow progresses */
 .flow-link {
@@ -1275,11 +1393,11 @@ code, .dl-hash { padding: 2px 7px; }
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--emerald);
-  box-shadow: 0 0 7px rgba(16, 185, 129, 0.7);
+  background: var(--ice);
+  box-shadow: 0 0 7px rgba(130, 164, 255, 0.6);
   transform: scaleY(0);
   transform-origin: center top;
-  transition: transform 0.6s var(--ease-promo);
+  transition: transform 0.15s var(--ease-promo);
 }
 .flow-link.is-filled::before { transform: scaleY(1); }
 .flow-link::after {
@@ -1293,12 +1411,12 @@ code, .dl-hash { padding: 2px 7px; }
   border-radius: 50%;
   background: var(--line-hover);
   transition:
-    background-color 0.5s var(--ease-promo),
-    box-shadow 0.5s var(--ease-promo);
+    background-color 0.15s var(--ease-promo),
+    box-shadow 0.15s var(--ease-promo);
 }
 .flow-link.is-filled::after {
-  background: var(--emerald);
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+  background: var(--ice);
+  box-shadow: 0 0 8px rgba(130, 164, 255, 0.7);
 }
 
 /* Card footer link */
@@ -1308,26 +1426,12 @@ code, .dl-hash { padding: 2px 7px; }
   text-align: right;
   font-size: 0.84rem;
   color: var(--text-dim);
-  transition: color 0.25s ease;
+  transition: color 0.15s ease;
 }
-.flow-foot:hover { color: var(--emerald); text-decoration: none; }
+.flow-foot:hover { color: var(--lapis-bright); text-decoration: none; }
 .flow-foot:hover .arr { transform: translateX(3px); }
 
-/* Staggered rise-in reveal (progression entrance) */
-@media (prefers-reduced-motion: no-preference) {
-  .flow-step,
-  .flow-foot {
-    opacity: 0;
-    transform: translateY(16px);
-    animation: flow-in 0.7s var(--ease-promo) forwards;
-  }
-  .flow-step:nth-child(3) { animation-delay: 0.12s; }
-  .flow-step:nth-child(5) { animation-delay: 0.24s; }
-  .flow-foot { animation-delay: 0.36s; }
-}
-@keyframes flow-in {
-  to { opacity: 1; transform: translateY(0); }
-}
+/* Cards render immediately — no entrance reveal (fast/minimal motion). */
 
 /* Narrow desktop: keep the whole flow inside the 100vh home viewport */
 @media (min-width: 901px) and (max-width: 1150px) {
