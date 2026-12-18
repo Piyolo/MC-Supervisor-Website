@@ -1251,6 +1251,7 @@ code, .dl-hash { padding: 2px 7px; }
   color: var(--text-dim);
   font-size: 0.9rem;
   line-height: 1.55;
+  min-width: 0; /* keep long SHA-256 strings from blowing out the grid track */
 }
 .rel-list li::before {
   content: "";
@@ -1262,7 +1263,10 @@ code, .dl-hash { padding: 2px 7px; }
   background: var(--ice);
 }
 .rel-list strong { color: var(--text); font-weight: 600; }
-.rel-list .mono { color: var(--ice); }
+.rel-list .mono {
+  color: var(--ice);
+  overflow-wrap: anywhere; /* same treatment as .dl-hash so checksums wrap on mobile */
+}
 
 @media (max-width: 560px) {
   .rel { padding: 18px 16px; }
