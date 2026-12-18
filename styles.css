@@ -854,6 +854,7 @@ body.home .hero {
   border-radius: 6px;
   padding: 3px 9px;
   white-space: nowrap;
+  vertical-align: middle; /* inline placements: next to version text, headings */
 }
 .badge-latest {
   /* Bookmark-tab notch: the latest release hangs from the shelf.
@@ -1100,6 +1101,17 @@ code, .dl-hash { padding: 2px 7px; }
 .badge-latest {
   background: var(--ice);
   border-color: var(--ice);
+  box-shadow: none;
+}
+
+/* BETA — upcoming release channel chip; echoes the desktop app footer's
+   BETA badge, recolored to the site's lapis-only accent (must also follow
+   the tooltip-box base above so the tinted fill and border win the cascade).
+   Static — no animation, matching the site's minimal-motion aesthetic. */
+.badge-beta {
+  color: var(--ice);
+  background: rgba(130, 164, 255, 0.12);
+  border-color: rgba(130, 164, 255, 0.40);
   box-shadow: none;
 }
 
