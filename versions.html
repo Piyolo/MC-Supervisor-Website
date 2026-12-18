@@ -59,18 +59,18 @@
         <div class="dl-bar">
           <!-- href is set from INSTALLER_URL in script.js; the value below is a no-JS fallback -->
           <a class="btn btn-primary dl-btn" id="download-btn" data-download
-             href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.0.3/MC-Supervisor-v1.0.3-setup.exe">
+             href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.1.0-beta/MC-Supervisor-v1.1.0-beta-setup.exe">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Download MC-Supervisor
           </a>
           <div class="dl-meta" id="download-meta">
-            <span class="mono">Windows 10/11 x64  •  <span data-installer-size>8.93 MB</span>  •  <span data-installer-version>v1.0.3</span>  <span class="badge">Prototype</span></span>
-            <span class="dl-hash mono">SHA-256: 6b5960dba380b5826322c41ac8d1b71d34f33d8e769010a99ff1dd999524ac72</span>
+            <span class="mono">Windows 10/11 x64  •  <span data-installer-size>9.01 MB</span>  •  <span data-installer-version>v1.1.0-beta</span>  <span class="badge badge-beta">BETA</span></span>
+            <span class="dl-hash mono">SHA-256: ede6a3571ba86ee2a82c81a54bf2a2890b68f934d67c6640fd8d819d98aaaf83</span>
             <button class="btn-copy" id="copy-sha" type="button" aria-label="Copy SHA-256 hash">
               <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               <span>Copy</span>
             </button>
-            <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.3-setup.exe" data-mirror>Mirror: Cloudflare R2</a>
+            <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.1.0-beta-setup.exe" data-mirror>Mirror: Cloudflare R2</a>
           </div>
         </div>
         <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
@@ -79,7 +79,7 @@
           <summary>Browser &amp; SmartScreen download note</summary>
           <p>This installer is new and unsigned, so Chrome and Edge may block the download with
           <strong>“Suspicious download blocked”</strong> or warn that
-          <strong>“MC-Supervisor-v1.0.3-setup.exe isn’t commonly downloaded”</strong>.
+          <strong>“MC-Supervisor-v1.1.0-beta-setup.exe isn’t commonly downloaded”</strong>.
           To keep it, open your downloads list (<span class="mono">Ctrl+J</span>), open the file’s
           <strong>⋯</strong> menu, and choose <strong>Keep</strong> / <strong>Keep anyway</strong>
           (Chrome: <strong>Download dangerous file</strong>; the wording varies slightly by browser
@@ -109,16 +109,127 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="vtable-ver"><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.0.3 <span class="badge badge-latest">LATEST</span> <span class="badge">Prototype</span></span></td>
+                <td><span class="vtable-ver"><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.1.0-beta <span class="badge badge-latest">LATEST</span> <span class="badge badge-beta">BETA</span></span></td>
+                <td class="vtable-date">12/18/2026</td>
+                <td class="vtable-size">9.01 MB</td>
+                <td class="vtable-arch">x64</td>
+                <td class="vtable-dl">
+                  <a class="btn btn-primary dl-btn" data-download href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.1.0-beta/MC-Supervisor-v1.1.0-beta-setup.exe">
+                    <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Download
+                  </a>
+                  <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.1.0-beta-setup.exe" data-mirror>R2 mirror</a>
+                </td>
+                <td class="vtable-toggle">
+                  <button type="button" class="vrow-btn" aria-expanded="true" aria-controls="notes-110" aria-label="Show release notes for v1.1.0-beta">
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </td>
+              </tr>
+              <tr class="vrow-detail" id="notes-110">
+                <td colspan="6">
+                  <div class="vrow-fold"><div class="vrow-fold-clip"><div class="vrow-fold-pad">
+                  <p>The v1.1 visual and interaction overhaul: a dark frameless title
+                  bar, morphing resizable sidebars, redesigned Home and Dashboard
+                  cards with state-aware power controls, frosted modals, unified
+                  animated dropdowns, a Danger Zone workspace manager, motion-tuned
+                  performance with zero idle CPU, and a long list of layout fixes.</p>
+                  <ul class="vrow-notes">
+                    <li>App window: dark frameless title bar with sidebar collapse
+                    toggle, drag-to-move / double-click maximize, themed Minimize /
+                    Maximize-Restore / Close controls, native edge/corner resizing,
+                    and Back / Forward navigation buttons.</li>
+                    <li>Shell &amp; sidebars: continuous dark shell with an elevated
+                    rounded main panel; resizable sidebars (width remembered)
+                    animating between the labelled rail and an icon-only rail with
+                    tooltips; section headers, labels, and footer cards morph
+                    smoothly; navigation and footer icons stay centered while
+                    dragging.</li>
+                    <li>Home &amp; Projects: full-width search with Refresh and the
+                    expandable stats pill beside it; server cards with inline
+                    state-aware power controls, a compact status pill beside the
+                    name, a fit-to-content <span class="mono">•••</span> menu, and
+                    an adaptive horizontal row layout; the card selection highlight
+                    no longer sticks.</li>
+                    <li>Server Dashboard: compact pinned status pill, aligned Join
+                    Address / metric pills grid, state-aware power controls (Start,
+                    Restart, Drain-restart, Pause/Resume, Stop) across Overview and
+                    Console, and frosted-glass modal dialogs for confirmations.</li>
+                    <li>Console: lighter header, dynamic log search width that never
+                    collides with the line counter, toggle switch for Auto-scroll,
+                    and centered command input.</li>
+                    <li>Versions: toggle switch for experimental builds, draggable
+                    divider between versions and builds (width remembered),
+                    confirmation modal before installing or switching versions,
+                    Refresh pinned at compact widths, and horizontal scrolling
+                    builds table.</li>
+                    <li>Files: balanced two-column <span class="mono">server.properties</span>
+                    grid with world options aligned to the right edge, plus polished
+                    tabbed config editors for <span class="mono">bukkit.yml</span>,
+                    <span class="mono">spigot.yml</span>, and
+                    <span class="mono">paper-global.yml</span>.</li>
+                    <li>Settings: custom 1–4 GB (0.5 GB steps) memory slider with tick
+                    marks, value pill, <span class="mono">-Xms/-Xmx</span> readout,
+                    and synchronized 1–4 GB preset chips.</li>
+                    <li>Content: empty Plugins drop area now matches the Migration
+                    Assistant dashed rounded style.</li>
+                    <li>Playit Tunnels: new Agent Status card with resolved path,
+                    readiness badge, and the single next-step action; collapsible
+                    Setup &amp; Reconfigure section; new Published Server Tunnels list
+                    with local/public addresses, Copy feedback, and hover
+                    explanations; clearer Step 3 guidance.</li>
+                    <li>Workspace switcher &amp; dropdowns: animated fit-to-content
+                    Workspace menu anchored to its button, and one polished animated
+                    dropdown used everywhere (Create Server, gamemode/difficulty,
+                    Java runtime override, onboarding server jar).</li>
+                    <li>App Settings: new Danger Zone card summarising workspace
+                    root, server count, and disk usage, with Remove Workspace (Keep
+                    Files) and typed-confirmation Delete Workspace &amp; Servers
+                    (Permanent), guarded while servers are running.</li>
+                    <li>Sidebar footers: Servers / Workspace Root card and Disk
+                    Usage card with progress bar, version with BETA pill, online
+                    status indicator, and compact icon-only footer indicators on the
+                    collapsed rail.</li>
+                    <li>Motion &amp; performance: smooth 500 ms hover transitions,
+                    snappy 200 ms sidebar animations, animated layout breakpoint
+                    glides, and animated dropdown/accordion/popover transitions that
+                    repaint only while animating so idle CPU stays at zero.</li>
+                    <li>Fix: switching workspaces no longer leaks servers from other
+                    workspaces and stale cross-workspace links are cleaned up
+                    automatically.</li>
+                    <li>Fix: long sidebar labels ellipsis-truncate instead of
+                    vanishing, and Server Control section headers no longer shift or
+                    clip when resizing.</li>
+                    <li>Fix: server cards keep a steady width (capped at 440 px) and
+                    wrap into the next row; a lone server at the Free Edition limit
+                    spans the full pane as a horizontal row; the status pill is a
+                    compact 24 px badge and the redundant Players pill is gone.</li>
+                    <li>Fix: Playit Tunnels badges are fixed-height 24 px pills
+                    aligned with Copy and Playit, Refresh lives in the Agent Status
+                    header, the duplicate linked badge is removed, and rows stay on
+                    one line at every width.</li>
+                    <li>Fix: the Workspace switcher popup fits its content within the
+                    window edge; Versions helper text no longer disappears at narrow
+                    widths; the Files <span class="mono">server.properties</span>
+                    card clears the scrollbar; Content toolbar hints wrap cleanly;
+                    grouped tunnel address + Copy stay tight on wide cards; and all
+                    Server Hub panes share the same full-width layout as the
+                    dashboard.</li>
+                    <li>Added the v1.1.0-beta installer download link
+                    (<span class="mono">9.01 MB</span>) and SHA-256 checksum
+                    (<span class="mono">ede6a3571ba86ee2a82c81a54bf2a2890b68f934d67c6640fd8d819d98aaaf83</span>).</li>
+                  </ul>
+                  <a class="rel-link" href="releases.html#v1.1.0-beta">View release logs →</a>
+                  </div></div></div>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="vtable-ver"><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.0.3 <span class="badge">Superseded by v1.1.0-beta</span> <span class="badge">Prototype</span></span></td>
                 <td class="vtable-date">12/17/2026</td>
                 <td class="vtable-size">8.93 MB</td>
                 <td class="vtable-arch">x64</td>
                 <td class="vtable-dl">
-                  <a class="btn btn-primary dl-btn" data-download href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.0.3/MC-Supervisor-v1.0.3-setup.exe">
-                    <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Download
-                  </a>
-                  <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.3-setup.exe" data-mirror>R2 mirror</a>
+                  <span class="vtable-off">Use v1.1.0-beta</span>
                 </td>
                 <td class="vtable-toggle">
                   <button type="button" class="vrow-btn" aria-expanded="true" aria-controls="notes-103" aria-label="Show release notes for v1.0.3">

@@ -63,18 +63,118 @@
     <section class="v-section" id="logs">
       <div class="container">
 
+        <!-- ---------- v1.1.0-beta ---------- -->
+        <article class="rel px-step" id="v1.1.0-beta">
+          <header class="rel-head">
+            <h2><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.1.0-beta</h2>
+            <span class="badge badge-latest">LATEST</span>
+            <span class="badge badge-beta">BETA</span>
+            <span class="rel-date mono">12/18/2026</span>
+            <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.1.0-beta-setup.exe" data-mirror>Mirror: Cloudflare R2</a>
+            <a class="btn btn-primary dl-btn rel-dl" data-download href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.1.0-beta/MC-Supervisor-v1.1.0-beta-setup.exe">
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download
+            </a>
+          </header>
+          <p class="rel-sum">The v1.1 visual and interaction overhaul: a dark frameless
+          title bar, morphing resizable sidebars, redesigned Home and Dashboard cards
+          with state-aware power controls, frosted modals, unified animated dropdowns,
+          a Danger Zone workspace manager, motion-tuned performance with zero idle
+          CPU, and a long list of layout fixes.</p>
+
+          <h3>Changes in this release</h3>
+          <ul class="rel-list">
+            <li><strong>App window</strong> — dark frameless title bar with sidebar
+            collapse toggle, drag-to-move / double-click maximize, themed Minimize /
+            Maximize-Restore / Close controls, native edge/corner resizing, and Back /
+            Forward navigation buttons.</li>
+            <li><strong>Shell &amp; sidebars</strong> — continuous dark shell with an
+            elevated rounded main panel; resizable sidebars (width remembered)
+            animating between the labelled rail and an icon-only rail with tooltips;
+            section headers, labels, and footer cards morph smoothly; navigation and
+            footer icons stay centered while dragging.</li>
+            <li><strong>Home &amp; Projects</strong> — full-width search with Refresh
+            and the expandable stats pill beside it; server cards with inline
+            state-aware power controls, a compact status pill beside the name, a
+            fit-to-content <span class="mono">•••</span> menu, and an adaptive
+            horizontal row layout; the card selection highlight no longer sticks.</li>
+            <li><strong>Server Dashboard</strong> — compact pinned status pill,
+            aligned Join Address / metric pills grid, state-aware power controls
+            (Start, Restart, Drain-restart, Pause/Resume, Stop) across Overview and
+            Console, and frosted-glass modal dialogs for confirmations.</li>
+            <li><strong>Console</strong> — lighter header, dynamic log search width
+            that never collides with the line counter, toggle switch for Auto-scroll,
+            and centered command input.</li>
+            <li><strong>Versions</strong> — toggle switch for experimental builds,
+            draggable divider between versions and builds (width remembered),
+            confirmation modal before installing or switching versions, Refresh pinned
+            at compact widths, and horizontal scrolling builds table.</li>
+            <li><strong>Files</strong> — balanced two-column
+            <span class="mono">server.properties</span> grid with world options
+            aligned to the right edge, plus polished tabbed config editors for
+            <span class="mono">bukkit.yml</span>,
+            <span class="mono">spigot.yml</span>, and
+            <span class="mono">paper-global.yml</span>.</li>
+            <li><strong>Settings</strong> — custom 1–4 GB (0.5 GB steps) memory slider
+            with tick marks, value pill, <span class="mono">-Xms/-Xmx</span> readout,
+            and synchronized 1–4 GB preset chips.</li>
+            <li><strong>Content</strong> — empty Plugins drop area now matches the
+            Migration Assistant dashed rounded style.</li>
+            <li><strong>Playit Tunnels</strong> — new Agent Status card with resolved
+            path, readiness badge, and the single next-step action; collapsible Setup
+            &amp; Reconfigure section; new Published Server Tunnels list with
+            local/public addresses, Copy feedback, and hover explanations; clearer
+            Step 3 guidance.</li>
+            <li><strong>Workspace switcher &amp; dropdowns</strong> — animated
+            fit-to-content Workspace menu anchored to its button, and one polished
+            animated dropdown used everywhere (Create Server, gamemode/difficulty,
+            Java runtime override, onboarding server jar).</li>
+            <li><strong>App Settings</strong> — new Danger Zone card summarising
+            workspace root, server count, and disk usage, with Remove Workspace (Keep
+            Files) and typed-confirmation Delete Workspace &amp; Servers (Permanent),
+            guarded while servers are running.</li>
+            <li><strong>Sidebar footers</strong> — Servers / Workspace Root card and
+            Disk Usage card with progress bar, version with BETA pill, online status
+            indicator, and compact icon-only footer indicators on the collapsed
+            rail.</li>
+            <li><strong>Motion &amp; performance</strong> — smooth 500 ms hover
+            transitions, snappy 200 ms sidebar animations, animated layout breakpoint
+            glides, and animated dropdown/accordion/popover transitions that repaint
+            only while animating so idle CPU stays at zero.</li>
+            <li><strong>Fix</strong> — switching workspaces no longer leaks servers
+            from other workspaces and stale cross-workspace links are cleaned up
+            automatically.</li>
+            <li><strong>Fix</strong> — long sidebar labels ellipsis-truncate instead
+            of vanishing, and Server Control section headers no longer shift or clip
+            when resizing.</li>
+            <li><strong>Fix</strong> — server cards keep a steady width (capped at
+            440 px) and wrap into the next row; a lone server at the Free Edition
+            limit spans the full pane as a horizontal row; the status pill is a
+            compact 24 px badge and the redundant Players pill is gone.</li>
+            <li><strong>Fix</strong> — Playit Tunnels badges are fixed-height 24 px
+            pills aligned with Copy and Playit, Refresh lives in the Agent Status
+            header, the duplicate linked badge is removed, and rows stay on one line
+            at every width.</li>
+            <li><strong>Fix</strong> — the Workspace switcher popup fits its content
+            within the window edge; Versions helper text no longer disappears at
+            narrow widths; the Files <span class="mono">server.properties</span> card
+            clears the scrollbar; Content toolbar hints wrap cleanly; grouped tunnel
+            address + Copy stay tight on wide cards; and all Server Hub panes share
+            the same full-width layout as the dashboard.</li>
+            <li>Installer and app version bumped to <span class="mono">1.1.0-beta</span>
+            (<span class="mono">9.01 MB</span>; SHA-256
+            <span class="mono">ede6a3571ba86ee2a82c81a54bf2a2890b68f934d67c6640fd8d819d98aaaf83</span>).</li>
+          </ul>
+        </article>
+
         <!-- ---------- v1.0.3 ---------- -->
         <article class="rel px-step" id="v1.0.3">
           <header class="rel-head">
             <h2><img class="vtable-ico" src="assets/logo.svg" alt="" width="17" height="17">v1.0.3</h2>
-            <span class="badge badge-latest">LATEST</span>
+            <span class="badge">Superseded by v1.1.0-beta</span>
             <span class="badge">Prototype</span>
             <span class="rel-date mono">12/17/2026</span>
-            <a class="dl-mirror" href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.3-setup.exe" data-mirror>Mirror: Cloudflare R2</a>
-            <a class="btn btn-primary dl-btn rel-dl" data-download href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.0.3/MC-Supervisor-v1.0.3-setup.exe">
-              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Download
-            </a>
+            <span class="vtable-off rel-off">Use v1.1.0-beta</span>
           </header>
           <p class="rel-sum">UI consolidation and navigation fixes: a single unified Java
           runtimes list with one Scan System button, a sidebar guard that stops

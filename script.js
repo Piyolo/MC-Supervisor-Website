@@ -8,18 +8,18 @@
 // text in index.html, versions.html and releases.html in sync
 // when shipping a new version.
 //
-// Primary URL: the v1.0.3 GitHub Release asset.
+// Primary URL: the v1.1.0-beta GitHub Release asset.
 // Mirror URL:  the same installer in the Cloudflare R2 bucket
 //              (see website/README.md for the R2 + Pages guide).
 // ============================================================
-const INSTALLER_VERSION = "v1.0.3";
-const INSTALLER_SIZE = "8.93 MB"; // 9,364,395 bytes
-const INSTALLER_URL = "https://github.com/Piyolo/MC-Supervisor/releases/download/v1.0.3/MC-Supervisor-v1.0.3-setup.exe";
-const INSTALLER_MIRROR_URL = "https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.0.3-setup.exe";
+const INSTALLER_VERSION = "v1.1.0-beta";
+const INSTALLER_SIZE = "9.01 MB"; // 9,443,895 bytes
+const INSTALLER_URL = "https://github.com/Piyolo/MC-Supervisor/releases/download/v1.1.0-beta/MC-Supervisor-v1.1.0-beta-setup.exe";
+const INSTALLER_MIRROR_URL = "https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.1.0-beta-setup.exe";
 
-// SHA-256 of MC-Supervisor-v1.0.3-setup.exe (keep the visible text in
+// SHA-256 of MC-Supervisor-v1.1.0-beta-setup.exe (keep the visible text in
 // index.html and versions.html in sync when recompiling).
-const INSTALLER_SHA256 = "6b5960dba380b5826322c41ac8d1b71d34f33d8e769010a99ff1dd999524ac72";
+const INSTALLER_SHA256 = "ede6a3571ba86ee2a82c81a54bf2a2890b68f934d67c6640fd8d819d98aaaf83";
 
 (function () {
   "use strict";
