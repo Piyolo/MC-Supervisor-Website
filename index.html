@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MC-Supervisor — PaperMC server supervisor for Windows</title>
-  <meta name="description" content="Native Rust/egui desktop app for Windows. Run PaperMC on your own hardware: lifecycle controls, live console, SHA-256 version cache, world backups, and a Playit.gg tunnel.">
+  <title>MC-Supervisor — Minecraft server supervisor for Windows</title>
+  <meta name="description" content="Native Rust/egui desktop app for Windows. Run 11 Minecraft server engines on your own hardware — on-demand installs, live console, unified content explorer, player manager, and a Playit.gg tunnel.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MC-Supervisor">
-  <meta property="og:title" content="MC-Supervisor — PaperMC server supervisor for Windows">
-  <meta property="og:description" content="Native Rust/egui desktop app for Windows. Run PaperMC on your own hardware: lifecycle controls, live console, SHA-256 version cache, world backups, and a Playit.gg tunnel.">
+  <meta property="og:title" content="MC-Supervisor — Minecraft server supervisor for Windows">
+  <meta property="og:description" content="Native Rust/egui desktop app for Windows. Run 11 Minecraft server engines on your own hardware — on-demand installs, live console, unified content explorer, player manager, and a Playit.gg tunnel.">
   <meta property="og:url" content="https://mc-supervisor.pages.dev/">
   <meta property="og:image" content="https://mc-supervisor.pages.dev/assets/logo.svg">
   <meta property="og:image:type" content="image/svg+xml">
@@ -16,13 +16,16 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:image" content="https://mc-supervisor.pages.dev/assets/logo.svg">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="landing.css">
 </head>
-<body class="home">
+<body class="landing">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ============ Top bar (3-zone) ============ -->
-  <header class="nav" id="top">
+  <!-- Fixed atmospheric backdrop: dark librarian texture under a heavy veil -->
+  <div class="bg-layer" aria-hidden="true"></div>
+
+  <!-- ============ Slim sticky nav ============ -->
+  <header class="topnav" id="top">
     <div class="container nav-inner">
       <a class="brand" href="index.html">
         <img class="brand-logo" src="assets/logo.svg" alt="MC-Supervisor logo" width="26" height="26">
@@ -30,16 +33,14 @@
       </a>
 
       <nav class="nav-menu" id="nav-menu" aria-label="Primary">
-        <a class="active" href="index.html" aria-current="page">Home</a>
-        <a href="workflow.html">Workflow</a>
-        <a href="features.html">Features</a>
-        <a href="pricing.html">Pricing</a>
-        <a href="about.html">About &amp; FAQ</a>
-        <a class="btn btn-primary nav-cta nav-cta-mobile" href="versions.html">Download</a>
+        <a href="#features">Features</a>
+        <a href="#engines">Engines</a>
+        <a href="#downloads">Downloads</a>
       </nav>
 
       <div class="nav-actions">
-        <a class="btn btn-primary nav-cta" href="versions.html">Download</a>
+        <a class="btn btn-primary nav-cta" data-download
+           href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.1.1-beta-setup.exe">Download v1.1.1-beta</a>
         <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
           <span class="nav-toggle-bar"></span>
           <span class="nav-toggle-bar"></span>
@@ -51,106 +52,198 @@
 
   <main id="main">
 
-    <!-- ============ Hero + download bar + workflow promo ============ -->
+    <!-- ============ Hero: asymmetric 45 / 55 split ============ -->
     <section class="hero" id="download">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-left">
-            <h1>Host Minecraft servers locally.<br>Zero queues, full control.</h1>
-            <p class="hero-sum">MC-Supervisor is a native desktop app for Windows, written in Rust (egui).
-            It runs PaperMC on your own hardware — lifecycle controls, live console, version switching,
-            world backups, and a Playit.gg tunnel in one window.</p>
+      <div class="container hero-split">
+        <div class="hero-copy">
+          <p class="eyebrow"><i class="eyebrow-tick" aria-hidden="true"></i><span data-installer-version>v1.1.1-beta</span> • Windows</p>
+          <h1>Host Minecraft servers locally. Zero queues, full control.</h1>
+          <p class="hero-sum">MC-Supervisor is a native desktop app for Windows, written in Rust (egui).
+          It runs 11 server engines on your own hardware — on-demand installs, live console,
+          unified content, and a Playit.gg tunnel in one window.</p>
 
-            <div class="dl-bar">
-              <!-- href is set from INSTALLER_URL in script.js; the value below is a no-JS fallback -->
-              <a class="btn btn-primary dl-btn" id="download-btn"
-                 href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.1.1-beta-setup.exe">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Download MC-Supervisor
-              </a>
-              <a class="btn" href="versions.html">View all versions <span class="arr" aria-hidden="true">→</span></a>
-              <a class="btn" href="https://github.com/Piyolo/MC-Supervisor/releases/tag/v1.1.1-beta">Release notes <span class="arr" aria-hidden="true">→</span></a>
-              <!-- Keep this metadata in sync with script.js. -->
-              <div class="dl-meta" id="download-meta">
-                <span class="mono">Windows 10/11 x64  •  <span data-installer-size>9.18 MB</span>  •  <span data-installer-version>v1.1.1-beta</span>  <span class="badge badge-beta">BETA</span></span>
-                <span class="dl-hash mono">SHA-256: 88b49d8dc66dea1dbe13794517aa639eb77c58778405c45cab56162f4d6ba59e</span>
-                <button class="btn-copy" id="copy-sha" type="button" aria-label="Copy SHA-256 hash">
-                  <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                  <span>Copy</span>
-                </button>
-                <a class="dl-mirror" href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.1.1-beta/MC-Supervisor-v1.1.1-beta-setup.exe" data-mirror>Mirror: GitHub</a>
-              </div>
+          <div class="hero-actions">
+            <!-- href is set from INSTALLER_URL in script.js; the value below is a no-JS fallback -->
+            <a class="btn btn-primary dl-btn" id="download-btn" data-download
+               href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.1.1-beta-setup.exe">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download Installer
+            </a>
+            <a class="btn" href="releases.html#v1.1.1-beta">View Changelog <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+
+          <p class="sysline mono">Native Rust • Fast &amp; lightweight • Free multi-server support</p>
+
+          <!-- Keep this metadata in sync with script.js. -->
+          <div class="dl-box" id="download-meta">
+            <div class="dl-meta mono">
+              <span>Windows 10/11 x64</span>
+              <span aria-hidden="true">•</span>
+              <span><span data-installer-size>9.18 MB</span></span>
+              <span aria-hidden="true">•</span>
+              <span><span data-installer-version>v1.1.1-beta</span> <span class="badge badge-beta">BETA</span></span>
             </div>
+            <div class="sha-row">
+              <span class="dl-hash mono">SHA-256: 88b49d8dc66dea1dbe13794517aa639eb77c58778405c45cab56162f4d6ba59e</span>
+              <button class="btn-copy" id="copy-sha" type="button" aria-label="Copy SHA-256 hash">
+                <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <div class="meta-links">
+              <a class="dl-mirror" href="https://github.com/Piyolo/MC-Supervisor/releases/download/v1.1.1-beta/MC-Supervisor-v1.1.1-beta-setup.exe" data-mirror>Mirror: GitHub</a>
+              <a class="dl-mirror" href="https://github.com/Piyolo/MC-Supervisor/releases/tag/v1.1.1-beta">Release notes <span class="arr" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
 
-            <!-- Quick-facts spec strip, attached under the download card -->
-            <ul class="quick-facts" aria-label="Quick facts">
-              <li>PaperMC Auto-Setup</li>
-              <li>Java 8–25 Managed</li>
-              <li>Playit.gg Tunnel</li>
-              <li>MIT Open Source</li>
-            </ul>
+          <details class="smartnote">
+            <summary>Browser &amp; SmartScreen download note</summary>
+            <p>This installer is new and unsigned, so Chrome and Edge may block the download with
+            <strong>“Suspicious download blocked”</strong> or warn that
+            <strong>“MC-Supervisor-v1.1.1-beta-setup.exe isn’t commonly downloaded”</strong>.
+            To keep it, open your downloads list (<span class="mono">Ctrl+J</span>), open the file’s
+            <strong>⋯</strong> menu, and choose <strong>Keep</strong> / <strong>Keep anyway</strong>
+            (Chrome: <strong>Download dangerous file</strong>; the wording varies slightly by browser
+            version). If Windows SmartScreen then shows “Windows protected your PC”, click
+            <strong>More info → Run anyway</strong>. Verify the SHA-256 hash above and only run the
+            installer if it matches.</p>
+          </details>
+        </div><!-- /.hero-copy -->
 
-            <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+        <div class="hero-preview">
+          <figure class="window">
+            <figcaption class="window-bar">
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="window-title mono">MC-Supervisor — Server Dashboard</span>
+            </figcaption>
+            <img src="assets/Server_Dashboard.png" width="2304" height="1728" decoding="async"
+                 alt="MC-Supervisor app window showing the server dashboard: compact server rows with status and controls, plus the live console.">
+          </figure>
+        </div><!-- /.hero-preview -->
+      </div><!-- /.hero-split -->
+    </section>
 
-            <details class="smartnote">
-              <summary>Browser &amp; SmartScreen download note</summary>
-              <p>This installer is new and unsigned, so Chrome and Edge may block the download with
-              <strong>“Suspicious download blocked”</strong> or warn that
-              <strong>“MC-Supervisor-v1.1.1-beta-setup.exe isn’t commonly downloaded”</strong>.
-              To keep it, open your downloads list (<span class="mono">Ctrl+J</span>), open the file’s
-              <strong>⋯</strong> menu, and choose <strong>Keep</strong> / <strong>Keep anyway</strong>
-              (Chrome: <strong>Download dangerous file</strong>; the wording varies slightly by browser
-              version). If Windows SmartScreen then shows “Windows protected your PC”, click
-              <strong>More info → Run anyway</strong>. Verify the SHA-256 hash above and only run the
-              installer if it matches.</p>
-            </details>
-          </div><!-- /.hero-left -->
+    <!-- ============ Engine strip: 11 flat badges, one row ============ -->
+    <section class="engine-strip" id="engines" aria-labelledby="engines-h">
+      <div class="container engine-inner">
+        <h2 class="engine-label" id="engines-h">11 supported engines</h2>
+        <ul class="engine-list">
+          <li>Vanilla</li>
+          <li>Snapshot</li>
+          <li>Paper</li>
+          <li>Spigot</li>
+          <li>Purpur</li>
+          <li>Fabric</li>
+          <li>Quilt</li>
+          <li>NeoForge</li>
+          <li>Forge</li>
+          <li>Modrinth</li>
+          <li>Arclight</li>
+        </ul>
+      </div>
+    </section>
 
-          <!-- ---------- Workflow progression: three steps, auto-advancing ---------- -->
-          <aside class="flow" id="promo-card" data-stage="1"
-                 aria-label="Workflow preview: how MC-Supervisor runs a server">
-            <article class="flow-step is-active">
-              <span class="flow-pill"><i class="flow-dot" aria-hidden="true"></i><span class="flow-label">STEP 01</span></span>
-              <h3>PaperMC &amp; Java Auto-Setup</h3>
-              <p>Detects and auto-matches Eclipse Temurin JDK 8, 17, 21, or 25 with PaperMC. Zero environment configuration.</p>
-              <div class="flow-tags"><span>PaperMC 1.21.4</span><span>Eclipse Temurin 21/25</span></div>
-            </article>
+    <!-- ============ Bento grid ============ -->
+    <section class="bento" id="features" aria-labelledby="features-h">
+      <div class="container">
+        <header class="sec-head">
+          <p class="sec-eyebrow mono">Features</p>
+          <h2 id="features-h">One window for every server.</h2>
+        </header>
 
-            <span class="flow-link" aria-hidden="true"></span>
+        <div class="bento-grid">
+          <article class="card card-wide">
+            <h3>Unified Content Explorer</h3>
+            <p>Plugins, Mods, Resource Packs, and Data Packs live in one tabbed card with an
+            animated tab highlight. Drop anything anywhere — the full-area overlay auto-sorts
+            it — and every item carries a Software + Version compatibility check before you
+            enable it.</p>
+            <div class="chips" aria-hidden="true">
+              <span class="chip">Plugins</span>
+              <span class="chip">Mods</span>
+              <span class="chip">Resource Packs</span>
+              <span class="chip">Data Packs</span>
+              <span class="chip chip-ok">Software + Version ✓</span>
+            </div>
+          </article>
 
-            <article class="flow-step">
-              <span class="flow-pill"><i class="flow-dot" aria-hidden="true"></i><span class="flow-label">STEP 02</span></span>
-              <h3>Native Rust Control Engine</h3>
-              <p>Instant lifecycle controls, real-time console streaming, automatic backup snapshots, and zero-overhead performance monitoring.</p>
-              <div class="flow-tags"><span>20.0 TPS</span><span>Local Backups</span><span>Live Console</span></div>
-            </article>
+          <article class="card">
+            <h3>One-click Playit.gg tunnel</h3>
+            <p>Expose your server with a public playit.gg address in one click — no router
+            configuration, no port forwarding.</p>
+            <div class="chips" aria-hidden="true">
+              <span class="chip">playit.exe</span>
+              <span class="chip">Public join address</span>
+            </div>
+          </article>
 
-            <span class="flow-link" aria-hidden="true"></span>
+          <article class="card card-wide">
+            <h3>Live console &amp; two-column player manager</h3>
+            <p>Stream the console in real time, then manage players from a two-column view with
+            cached skin heads and ONLINE/OFFLINE badges. Drag players between Whitelist and Bans,
+            right-click for quick actions — the controls stay minimal.</p>
+            <div class="chips" aria-hidden="true">
+              <span class="chip">Skin heads</span>
+              <span class="chip">ONLINE / OFFLINE</span>
+              <span class="chip">Whitelist ⇄ Bans · drag &amp; drop</span>
+              <span class="chip">Right-click actions</span>
+            </div>
+          </article>
 
-            <article class="flow-step">
-              <span class="flow-pill"><i class="flow-dot" aria-hidden="true"></i><span class="flow-label">STEP 03</span></span>
-              <h3>One-Click Playit.gg Tunnel</h3>
-              <p>Expose your server securely with a public playit.gg address. No router configuration or port forwarding required.</p>
-              <div class="flow-tags"><span>playit.exe</span><span>Public Join Address</span><span>Encrypted Tunnel</span></div>
-            </article>
+          <article class="card">
+            <h3>Multi-server &amp; auto-matched Java</h3>
+            <p>Create server folders for every engine you run and switch between them without
+            touching a JDK: on-demand installs, engine-aware version/build switching, and
+            per-server Java Runtime overrides.</p>
+            <div class="chips" aria-hidden="true">
+              <span class="chip">On-demand installs</span>
+              <span class="chip">Java 8–25</span>
+            </div>
+          </article>
 
-            <a class="flow-foot" href="workflow.html">See the step-by-step workflow <span class="arr" aria-hidden="true">→</span></a>
-          </aside>
-        </div><!-- /.hero-grid -->
+          <article class="card card-full card-free">
+            <div class="free-copy">
+              <h3>Free Edition <span class="badge">$0</span></h3>
+              <p class="rule-line mono">Unlimited server folders • 1 running server at a time</p>
+            </div>
+            <div class="free-side">
+              <span class="chip">MIT Open Source</span>
+              <a class="free-link" href="pricing.html">See pricing <span class="arr" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Bottom CTA band ============ -->
+    <section class="cta-band" id="downloads" aria-labelledby="cta-h">
+      <div class="container cta-inner">
+        <div class="cta-copy">
+          <h2 id="cta-h">Ready to host without the clutter?</h2>
+          <p class="cta-sub mono">Windows 10/11 x64 • <span data-installer-size>9.18 MB</span> • <span data-installer-version>v1.1.1-beta</span> <span class="badge badge-beta">BETA</span></p>
+        </div>
+        <a class="btn btn-primary cta-btn" data-download
+           href="https://pub-bf3b57ab37c447b883d0e576e4da8b0e.r2.dev/MC-Supervisor-v1.1.1-beta-setup.exe">Download v1.1.1-beta</a>
       </div>
     </section>
   </main>
 
-  <!-- ============ Footer ============ -->
+  <!-- ============ Footer: single row ============ -->
   <footer class="footer">
     <div class="container footer-line">
       <img class="brand-logo" src="assets/logo.svg" alt="" width="20" height="20">
       <span class="brand-name">MC-Supervisor</span>
+      <span class="ver-tag mono" data-installer-version>v1.1.1-beta</span>
       <a class="footer-link" href="index.html#download-meta">SHA-256</a>
+      <a class="footer-link" href="workflow.html">Workflow</a>
+      <a class="footer-link" href="features.html">Features</a>
+      <a class="footer-link" href="pricing.html">Pricing</a>
+      <a class="footer-link" href="about.html">About &amp; FAQ</a>
       <a class="footer-link" href="versions.html">Versions</a>
       <a class="footer-link" href="releases.html">Release logs</a>
-      <a class="footer-link" href="https://github.com/Piyolo/MC-Supervisor" target="_blank" rel="noopener">GitHub</a>
       <a class="footer-link" href="privacy.html">Privacy</a>
+      <a class="footer-link" href="https://github.com/Piyolo/MC-Supervisor" target="_blank" rel="noopener">GitHub</a>
       <span class="footer-disclaimer">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
     </div>
   </footer>
