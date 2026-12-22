@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Features — MC-Supervisor</title>
-  <meta name="description" content="SHA-256 JAR cache, automatic JDK 8–25 runtimes, BYO Playit.gg tunnel, atomic world backups, and one portable workspace — plus why running locally beats free web hosts.">
+  <meta name="description" content="11 server engines with on-demand installs, a unified Content Explorer, a two-column Player Manager, automatic JDK 8–25 runtimes, atomic world backups, and a Playit.gg tunnel — plus why running locally beats free web hosts.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MC-Supervisor">
   <meta property="og:title" content="Features — MC-Supervisor">
-  <meta property="og:description" content="SHA-256 JAR cache, automatic JDK 8–25 runtimes, BYO Playit.gg tunnel, atomic world backups, and one portable workspace — plus why running locally beats free web hosts.">
+  <meta property="og:description" content="11 server engines with on-demand installs, a unified Content Explorer, a two-column Player Manager, automatic JDK 8–25 runtimes, atomic world backups, and a Playit.gg tunnel — plus why running locally beats free web hosts.">
   <meta property="og:url" content="https://mc-supervisor.pages.dev/features.html">
   <meta property="og:image" content="https://mc-supervisor.pages.dev/assets/logo.svg">
   <meta property="og:image:type" content="image/svg+xml">
@@ -52,8 +52,8 @@
     <section class="page-head">
       <div class="container">
         <h1>Features</h1>
-        <p class="hero-sum">Everything MC-Supervisor does locally — and why that beats the typical
-        free web host.</p>
+        <p class="hero-sum">Everything MC-Supervisor does locally — from picking an engine and
+        matching a Java runtime to sorting content, managing players, and opening a tunnel.</p>
       </div>
     </section>
 
@@ -69,13 +69,15 @@
                 <!-- Pixel anvil -->
                 <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="2" width="8" height="1" fill="#D1D5DB"/><rect x="2" y="3" width="12" height="2" fill="#9CA3AF"/><rect x="2" y="5" width="12" height="1" fill="#6B7280"/><rect x="5" y="6" width="6" height="3" fill="#4B5563"/><rect x="4" y="9" width="8" height="1" fill="#6B7280"/><rect x="2" y="10" width="12" height="1" fill="#6B7280"/><rect x="2" y="11" width="12" height="1" fill="#4B5563"/><rect x="3" y="12" width="10" height="1" fill="#374151"/></svg>
               </span>
-              <h3>SHA-256 JAR cache &amp; instant version switching</h3>
-              <p>Paper builds are downloaded once, checksum-verified, and kept in a local cache.
-              Switching versions swaps the jar in milliseconds and takes a world snapshot first.</p>
+              <h3>Eleven engines &amp; instant version switching</h3>
+              <p>Vanilla, Snapshot, Paper, Spigot, Purpur, Fabric, Quilt, NeoForge, Forge, Modrinth,
+              and Arclight install on demand. Builds are checksum-verified and kept in a local
+              cache, engine-aware version switching takes a world snapshot first, and each server
+              can pin its own Java runtime.</p>
               <div class="cache-strip mono" aria-hidden="true">
-                <span class="cache-chip">1.21.11 #273</span>
+                <span class="cache-chip">Paper 1.21.4</span>
                 <span class="cache-arrow">→</span>
-                <span class="cache-chip">1.20.4 #496</span>
+                <span class="cache-chip">Paper 1.20.4</span>
                 <span class="cache-badge">pre-switch backup taken</span>
               </div>
             </article>
@@ -87,7 +89,8 @@
               </span>
               <h3>Automatic JDK 8–25 runtimes</h3>
               <p>Detects installed Java or downloads portable Temurin runtimes, matched to the
-              server's Minecraft version.</p>
+              engine and Minecraft version — with per-server overrides when you want to pin a
+              specific major version.</p>
               <div class="jdk-strip mono" aria-hidden="true">
                 <div class="jdk-row"><span>Java 8</span><span class="mock-dim">MC 1.8 – 1.16</span></div>
                 <div class="jdk-row"><span>Java 17</span><span class="mock-dim">MC 1.17 – 1.20.4</span></div>
@@ -100,14 +103,37 @@
           <div class="bento-row bento-row-3">
             <article class="bento-panel">
               <span class="px-slot" aria-hidden="true">
+                <!-- Pixel command block -->
+                <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="1" width="14" height="14" fill="#575F6B"/><rect x="2" y="2" width="12" height="12" fill="#767E8B"/><rect x="2" y="2" width="2" height="2" fill="#666E7B"/><rect x="12" y="2" width="2" height="2" fill="#666E7B"/><rect x="2" y="12" width="2" height="2" fill="#5B636F"/><rect x="12" y="12" width="2" height="2" fill="#5B636F"/><rect x="5" y="5" width="6" height="6" fill="#474E59"/><rect x="6" y="6" width="4" height="4" fill="#82A4FF"/><rect x="6" y="6" width="2" height="2" fill="#AEC5FF"/></svg>
+              </span>
+              <h3>Unified Content Explorer</h3>
+              <p>Plugins, Mods, Resource Packs, and Data Packs live in one tabbed card. Drop files
+              anywhere — the full-area overlay auto-sorts them — and every item carries a Software
+              + Version compatibility check before you enable it.</p>
+            </article>
+
+            <article class="bento-panel">
+              <span class="px-slot" aria-hidden="true">
                 <!-- Pixel ender pearl -->
                 <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="2" width="6" height="1" fill="#14B8A6"/><rect x="3" y="3" width="10" height="1" fill="#14B8A6"/><rect x="2" y="4" width="12" height="2" fill="#14B8A6"/><rect x="1" y="6" width="14" height="2" fill="#0F766E"/><rect x="2" y="8" width="12" height="2" fill="#0F766E"/><rect x="3" y="10" width="10" height="1" fill="#115E59"/><rect x="5" y="11" width="6" height="1" fill="#115E59"/><rect x="4" y="4" width="3" height="1" fill="#5EEAD4"/><rect x="4" y="5" width="2" height="1" fill="#5EEAD4"/></svg>
+              </span>
+              <h3>Two-column Player Manager</h3>
+              <p>Whitelist and Bans side by side, with cached skin heads and ONLINE / OFFLINE
+              badges. Drag players between lists, or right-click for quick actions.</p>
+            </article>
+
+            <article class="bento-panel">
+              <span class="px-slot" aria-hidden="true">
+                <!-- Pixel portal -->
+                <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#2E1065"/><rect x="3" y="3" width="10" height="10" fill="#7C3AED"/><rect x="5" y="5" width="6" height="6" fill="#A78BFA"/><rect x="6" y="6" width="4" height="4" fill="#DDD6FE"/><rect x="7" y="7" width="2" height="2" fill="#4C1D95"/></svg>
               </span>
               <h3>BYO Playit.gg or direct port forward</h3>
               <p>Friends connect through a Playit.gg tunnel on your own account — or use plain
               port forwarding / LAN. No bundled account, no relay service.</p>
             </article>
+          </div>
 
+          <div class="bento-row">
             <article class="bento-panel">
               <span class="px-slot" aria-hidden="true">
                 <!-- Pixel chest -->
@@ -120,13 +146,14 @@
 
             <article class="bento-panel">
               <span class="px-slot" aria-hidden="true">
-                <!-- Pixel command block -->
-                <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="1" width="14" height="14" fill="#575F6B"/><rect x="2" y="2" width="12" height="12" fill="#767E8B"/><rect x="2" y="2" width="2" height="2" fill="#666E7B"/><rect x="12" y="2" width="2" height="2" fill="#666E7B"/><rect x="2" y="12" width="2" height="2" fill="#5B636F"/><rect x="12" y="12" width="2" height="2" fill="#5B636F"/><rect x="5" y="5" width="6" height="6" fill="#474E59"/><rect x="6" y="6" width="4" height="4" fill="#82A4FF"/><rect x="6" y="6" width="2" height="2" fill="#AEC5FF"/></svg>
+                <!-- Pixel grass block -->
+                <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="#5D6570"/><rect x="0" y="0" width="16" height="4" fill="#6BBF4A"/><rect x="0" y="3" width="16" height="1" fill="#4E9E34"/><rect x="1" y="1" width="3" height="1" fill="#8FD86E"/><rect x="9" y="0" width="4" height="1" fill="#8FD86E"/><rect x="3" y="6" width="2" height="2" fill="#464E59"/><rect x="9" y="9" width="2" height="2" fill="#464E59"/><rect x="12" y="5" width="1" height="2" fill="#69717C"/><rect x="5" y="12" width="2" height="2" fill="#464E59"/></svg>
               </span>
               <h3>One portable workspace</h3>
-              <p>Servers, JDKs, the jar cache, and backups live in one folder you choose.
+              <p>Servers, JDKs, the build cache, and backups live in one folder you choose.
               Layout is recorded in <span class="mono">workspaces.toml</span> and
-              <span class="mono">workspace.json</span>.</p>
+              <span class="mono">workspace.json</span>; bring over an existing server folder
+              without rewriting it.</p>
             </article>
           </div>
         </div>
@@ -149,6 +176,11 @@
             </thead>
             <tbody>
               <tr>
+                <th scope="row">Server Engines</th>
+                <td>11 engines — Vanilla, Snapshot, Paper, Spigot, Purpur, Fabric, Quilt, NeoForge, Forge, Modrinth, Arclight</td>
+                <td class="dim">Usually one engine, if any</td>
+              </tr>
+              <tr>
                 <th scope="row">Startup Queue</th>
                 <td>0s instant</td>
                 <td class="dim">Peak-hour wait queues</td>
@@ -159,13 +191,13 @@
                 <td class="dim">Fixed low memory cap</td>
               </tr>
               <tr>
-                <th scope="row">Custom Plugins & Files</th>
-                <td>Full local <span class="mono">plugins/</span> & YAML access</td>
+                <th scope="row">Custom Plugins &amp; Files</th>
+                <td>Unified Content Explorer + full local <span class="mono">plugins/</span> &amp; YAML access</td>
                 <td class="dim">Restricted web file managers</td>
               </tr>
               <tr>
                 <th scope="row">Version Switching</th>
-                <td>Instant local JAR cache + auto world snapshot</td>
+                <td>Check-verified local cache, engine-aware + auto world snapshot</td>
                 <td class="dim">Manual reinstalls</td>
               </tr>
               <tr>

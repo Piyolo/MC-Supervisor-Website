@@ -62,11 +62,11 @@
         <h2>Local-first by design</h2>
 
         <div class="prose">
-          <p><strong>MC-Supervisor (v1.0 Free Edition)</strong> runs entirely on your Windows PC.
+          <p><strong>MC-Supervisor (1.x Free Edition)</strong> runs entirely on your Windows PC.
           It does not collect, store, transmit, or sell personal data, usage analytics, or
           telemetry.</p>
           <p>There are no user accounts and no login credentials. Your server files are never
-          uploaded anywhere — v1.0 has no MC-Supervisor servers to receive them, and nothing
+          uploaded anywhere — the app has no MC-Supervisor servers to receive them, and nothing
           leaves your machine unless you explicitly trigger an internet feature inside the app.</p>
         </div>
       </div>
@@ -81,7 +81,7 @@
           <p>All configuration stays local, in <span class="mono">%APPDATA%\MC-Supervisor</span>:
           <span class="mono">workspaces.toml</span>, <span class="mono">supervisor.toml</span>,
           and <span class="mono">app_settings.toml</span>. Your server worlds, backups, and
-          cached JARs remain strictly inside the workspace folder you chose during setup — by
+          cached builds remain strictly inside the workspace folder you chose during setup — by
           default <span class="mono">%USERPROFILE%\MC-Supervisor</span>.</p>
           <p>Nothing in these folders is sent off your PC. Deleting the app, the config folder,
           or the workspace folder removes that data — the choice is entirely yours.</p>
@@ -102,8 +102,10 @@
 
         <div class="about-points">
           <article class="about-point">
-            <h3>PaperMC Fill API</h3>
-            <p>Used to download Paper server JARs for the Minecraft version you pick.</p>
+            <h3>Engine &amp; build APIs</h3>
+            <p>Used to download server engines for the version you pick — Mojang, PaperMC,
+            PurpurMC, Spigot/Bukkit, Fabric, Quilt, NeoForge, Forge, Modrinth, and GitHub
+            Releases.</p>
           </article>
           <article class="about-point">
             <h3>Eclipse Adoptium / Temurin</h3>
